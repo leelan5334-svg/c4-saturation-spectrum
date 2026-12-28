@@ -1,0 +1,7 @@
+All 281 single-group and endpoint graphs passed, for 14 prime powers q=7,...,32 (selected orders).
+All 180 multiple-group graphs passed, including empty and singleton centres and the largest permitted sizes.
+q=64: 32 positive even deletion counts; exact gapless deficit range [62,4596].
+q=67: 32 positive even deletion counts; exact gapless deficit range [65,4807].
+All 26 explicit graphs for q=64,67 passed, including all end cases above.
+Additional exact checks of every interval for q=71,81,97,101,121,125,128.
+PASS. Explicit graph checks test all pairs independently of the proof; they do not establish the infinite result.

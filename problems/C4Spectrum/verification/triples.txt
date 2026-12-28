@@ -1,0 +1,13 @@
+Triangle systems: 4655 holes, 1959584 triples, no repeated or forbidden pair.
+Recounted 82394 gains through q=128, 14006 using triples, 57249 using cuts.
+All pairs checked in 366 low-gain splits, including h=0 and h=q.
+Every vertex pair checked in 820 graphs on 16 fields, 87 using triples.
+Ten direct tests at order 4177 passed, including the minimum 135224 and maximum 135308.
+All pairs checked in 36 larger graphs and automatic plan (4177,135308).
+Negative controls passed: a repeated pair and a removed incidence were both detected.
+Complete splits q=4 r=1: 16 C4-free, 1 saturated, gain counts [(0, 1)].
+Complete splits q=4 r=2: 378 C4-free, 32 saturated, gain counts [(2, 32)].
+Complete splits q=4 r=3: 10944 C4-free, 915 saturated, gain counts [(3, 375), (4, 540)].
+Complete splits q=4 r=4: 401638 C4-free, 12696 saturated, gain counts [(5, 4584), (6, 7536), (7, 576)].
+Complete splits q=5 r=3: 59392 C4-free, 4278 saturated, gain counts [(3, 1038), (4, 3240)].
+PASS. Full-graph checks are independent of the Lean proof.

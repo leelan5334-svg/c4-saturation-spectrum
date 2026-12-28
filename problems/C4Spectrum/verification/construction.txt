@@ -1,0 +1,16 @@
+Small rooted graphs: all 2400 pairs with 5 <= n <= 100, b(n) <= m <= 2n-5.
+Negative control: original alternating matching for each even t=4,...,58 misses exactly the nonedge b_1 b_t. Modified construction passes.
+Affine model: 90 actual small induced graphs checked before/after padding, including deleted diagonal points and empty nonessential columns.
+Actual deletion set: p=40009, k=40009, induced edges=0, no diagonal points.
+Actual deletion set: p=40009, k=40009, induced edges=80018, no diagonal points.
+Actual deletion set: p=40009, k=80019, induced edges=80017, no diagonal points.
+Actual deletion set: p=65537, k=65537, induced edges=0, no diagonal points.
+Actual deletion set: p=65537, k=65537, induced edges=15, no diagonal points.
+Actual deletion set: p=65537, k=131075, induced edges=131074, no diagonal points.
+Actual deletion set: p=65537, k=112345, induced edges=123457, no diagonal points.
+Actual deletion set: p=65539, k=65542, induced edges=65535, no diagonal points.
+All 131075 choices of e checked at both k endpoints for p=65537.
+Exact arithmetic: 65500 column intervals at p=65537, both parities, no gaps.
+Single-prime inverse construction: 864 exact boundary/interior certificates checked.
+Global inverse construction: 144 compact certificates, including n=21347736573584, 23457321817437, 281487861809153 and the first integer beyond 2n-5. Large graphs were not materialized.
+PASS. These finite checks supplement the mathematical proof.

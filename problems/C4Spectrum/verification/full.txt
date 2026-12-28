@@ -1,0 +1,511 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842. Checked all 9 manifest revisions.
+Python 3.12.14
+Small rooted graphs: all 2400 pairs with 5 <= n <= 100, b(n) <= m <= 2n-5.
+Negative control: original alternating matching for each even t=4,...,58 misses exactly the nonedge b_1 b_t. Modified construction passes.
+Affine model: 90 actual small induced graphs checked before/after padding, including deleted diagonal points and empty nonessential columns.
+Actual deletion set: p=40009, k=40009, induced edges=0, no diagonal points.
+Actual deletion set: p=40009, k=40009, induced edges=80018, no diagonal points.
+Actual deletion set: p=40009, k=80019, induced edges=80017, no diagonal points.
+Actual deletion set: p=65537, k=65537, induced edges=0, no diagonal points.
+Actual deletion set: p=65537, k=65537, induced edges=15, no diagonal points.
+Actual deletion set: p=65537, k=131075, induced edges=131074, no diagonal points.
+Actual deletion set: p=65537, k=112345, induced edges=123457, no diagonal points.
+Actual deletion set: p=65539, k=65542, induced edges=65535, no diagonal points.
+All 131075 choices of e checked at both k endpoints for p=65537.
+Exact arithmetic: 65500 column intervals at p=65537, both parities, no gaps.
+Single-prime inverse construction: 864 exact boundary/interior certificates checked.
+Global inverse construction: 144 compact certificates, including n=21347736573584, 23457321817437, 281487861809153 and the first integer beyond 2n-5. Large graphs were not materialized.
+PASS. These finite checks supplement the mathematical proof.
+All 281 single-group and endpoint graphs passed, for 14 prime powers q=7,...,32 (selected orders).
+All 180 multiple-group graphs passed, including empty and singleton centres and the largest permitted sizes.
+q=64: 32 positive even deletion counts; exact gapless deficit range [62,4596].
+q=67: 32 positive even deletion counts; exact gapless deficit range [65,4807].
+All 26 explicit graphs for q=64,67 passed, including all end cases above.
+Additional exact checks of every interval for q=71,81,97,101,121,125,128.
+PASS. Explicit graph checks test all pairs independently of the proof; they do not establish the infinite result.
+All 1007 (q,h) windows for 11 prime powers q=64,...,128 have no deficit gap through floor(q^3/200).
+Verified 781 matching edges, their common pole and all cross-nonadjacencies for 20 fields.
+All 1878 graphs for seven smaller fields passed. All h and all signed excesses -q through max(2h-5,floor(3(h-1)/2)) tested.
+Screened all 33867 labelled graphs of orders 1 to 6 and checked 2244 lifts of saturated graphs in two characteristics.
+q=64: 22 endpoint, overlap, rounding and exceptional cases passed.
+q=67: 22 endpoint, overlap, rounding and exceptional cases passed.
+All 44 large witnesses passed. Families: adjusted windmill, base, deleted columns, hub, interval lift, root, two columns, windmill.
+All 30 adjusted lifts passed, including eight edge deletions, t=q and a universal vertex.
+All 50 targets from two 13-vertex, 24-edge seeds passed, including the full endpoint.
+Verified 32 selected targets from the 57-vertex polarity graph, including every excess 216 through 224.
+PASS. Every constructed graph above was tested for all unordered pairs. The finite checks supplement the proof.
+n=5: 548 labelled C4-free graphs. Saturated counts {5: 72, 6: 15}.
+  Credit checks by case {'leaf': 60, 'open': 12, 'triangle': 15}.
+n=6: 7984 labelled C4-free graphs. Saturated counts {6: 120, 7: 900}.
+  Credit checks by case {'leaf': 570, 'open': 360, 'triangle': 90}.
+n=7: 163440 labelled C4-free graphs. Saturated counts {8: 5040, 9: 6615}.
+  Credit checks by case {'leaf': 3780, 'open': 7140, 'triangle': 735}.
+n=8: 4599908 labelled C4-free graphs. Saturated counts {9: 10080, 10: 89040, 11: 90720}.
+  Credit checks by case {'leaf': 51240, 'open': 115920, 'triangle': 22680}.
+q=3, n=13: 24 to 18 in 6 steps, largest drop 2.
+q=4, n=21: 50 to 30 in 13 steps, largest drop 3.
+q=5, n=31: 90 to 45 in 22 steps, largest drop 4.
+q=7, n=57: 224 to 84 in 46 steps, largest drop 6.
+q=8, n=73: 324 to 108 in 61 steps, largest drop 7.
+q=9, n=91: 450 to 135 in 78 steps, largest drop 8.
+q=11, n=133: 792 to 198 in 118 steps, largest drop 9.
+q=13, n=183: 1274 to 273 in 166 steps, largest drop 12.
+Verified all pairs after 510 fixed-order transitions, crossing 2337 thresholds with multiplicity.
+An unsaturated 13-vertex seed with 20 edges passed all 42 lifts.
+PASS. Finite checks only. The general bound is proved in Lean.
+Cross-checked 68544 field products and differences, and 20188 prefix-pair counts over 22 fields.
+All 11638 nonzero right-hand sides for the 23-by-23 exceptional column cover passed.
+Verified 72 base windows, 53 to 64, and every one of the 65472 predecessor bridges through 65536.
+Recounted induced edges for 7750 nested deletions in 99 frames, both padding parities.
+Verified counts in 738 compact plans, including large fields and n=10^15+1. No large graph allocated.
+Checked every pair of vertices in 138 prescribed graphs plus 16 special transitions.
+Families: frame, odd_matching, plane, restore, seed, transfer, triangle_with_leaves.
+Key witnesses: (3393, 6782), (3393, 75262), (4161, 135138), (4161, 135200), (4218, 135538).
+PASS. Finite tests only. The general statements are verified independently in Lean.
+Recounted 178169 pair assignments through q=128, including all guaranteed gains.
+Recomputed 1365 pencil targets over 18 field orders with h up to 10q.
+All pairs checked in 1012 pair constructions, all supported h and gains over 13 fields.
+All pairs checked in 383 pencil graphs covering six full gain intervals, including h>q.
+All pairs checked in 42 larger pencil graphs, both characteristics and the infinity group.
+Four automatic plans passed, including (4218,135666), (4225,135725) and (4260,135777).
+Negative controls passed: 2 added edges, 2 removed edges, 4 inadmissible inputs.
+PASS. All-pairs tests supplement the general Lean proofs.
+Triangle systems: 4655 holes, 1959584 triples, no repeated or forbidden pair.
+Recounted 82394 gains through q=128, 14006 using triples, 57249 using cuts.
+All pairs checked in 366 low-gain splits, including h=0 and h=q.
+Every vertex pair checked in 820 graphs on 16 fields, 87 using triples.
+Ten direct tests at order 4177 passed, including the minimum 135224 and maximum 135308.
+All pairs checked in 36 larger graphs and automatic plan (4177,135308).
+Negative controls passed: a repeated pair and a removed incidence were both detected.
+Complete splits q=4 r=1: 16 C4-free, 1 saturated, gain counts [(0, 1)].
+Complete splits q=4 r=2: 378 C4-free, 32 saturated, gain counts [(2, 32)].
+Complete splits q=4 r=3: 10944 C4-free, 915 saturated, gain counts [(3, 375), (4, 540)].
+Complete splits q=4 r=4: 401638 C4-free, 12696 saturated, gain counts [(5, 4584), (6, 7536), (7, 576)].
+Complete splits q=5 r=3: 59392 C4-free, 4278 saturated, gain counts [(3, 1038), (4, 3240)].
+PASS. Full-graph checks are independent of the Lean proof.
+C4Spectrum/Core.lean  sha256 8202f56daa1b62a569c6289ecd33d027f782eb03780f5db8dadbf233ae772967
+C4Spectrum/Cap.lean  sha256 30d3d787e591e6fc9db5b5bd70d4143c67674eac908256de602c452179abac9e
+C4Spectrum/Skeleton.lean  sha256 95462a524f7231e0900138249dcb5db1698647c81e56cde20934bf09c76e4850
+C4Spectrum/Low.lean  sha256 5d79b58f4900dc7562fb094a13bb5b390e94f71fd41040be1a5cd32bc165535a
+C4Spectrum/Field.lean  sha256 2347ef8eb5479efb4d9df3e00bb17ee324728b5ae837bbd67b3c97cce0aec578
+C4Spectrum/Count.lean  sha256 17760708cb1258c4baab636dd23e64bd49e3a1ef27b970f3af2081ffa1126646
+C4Spectrum/Blocks.lean  sha256 7331baea600bf063bbcf4564b05b51a7d21bfba8baf50fef51cc417d1dad23b3
+C4Spectrum/Removal.lean  sha256 0bf257d4e783c9a89940940b11cc0ba5f7f5d7ae3c6f3ea7482f29b2488c0a56
+C4Spectrum/Parameters.lean  sha256 b07ea04ade0c40eee3e64f85759064e2762e75667c0c262eb7c0c20273425f2e
+C4Spectrum/Dense.lean  sha256 4d063523979e9f4d5e381190ef7fc94d6ffd40b782f42e45f2968f3685eeaf00
+C4Spectrum/Sparse.lean  sha256 1237c1fc4866fbf5e40db5aa97ede02ba18b6aab963a86dfc47c1124e25b8962
+C4Spectrum/Bridge.lean  sha256 63dcd56120fd19da359942ed3b9e8dd144220593ca0f8e1aab0994e88a342e44
+C4Spectrum/Upper.lean  sha256 bed1a2a5c20e3b5220c29252578062f5fa49e0c5ccebbba5eb548a493b82aa2d
+C4Spectrum/Lift.lean  sha256 a7ec012348eeabadf48b2e2c139ac79911b3de940a50b0644a66b89108e3a6a1
+C4Spectrum/Polarity.lean  sha256 95754288092f37cead347b6ba07b102b4e1ef19d3f2a5ffac8ae7b581841cdd3
+C4Spectrum/TwoColumns.lean  sha256 141e5fafc608c5ebfdd317285a8ec5d4163bf89f5bf8a9ee0d14f5a1cedba7f7
+C4Spectrum/Recursion.lean  sha256 2578fc163c7fc3d104eccb0f7a9e2b8beb4a752ee023ebef2af73a112ff89f1a
+C4Spectrum/Seed.lean  sha256 3220e07ec8de554ea38d15a9fa16d0dbd93713a27894e4722a40ce0c6f099e42
+C4Spectrum/Assembly.lean  sha256 9eb0b641f2acffbed62994709eb9652f8d0df2c6b2683425a9d7c73a23962fed
+C4Spectrum/Cuts.lean  sha256 e2de86f0b018e5423f0a4721b0f6149384ffeca2ee19dce2a2b226fa27de3e69
+C4Spectrum/Channels.lean  sha256 295445596f50eb5856fdee5636b9b16bfbdfe63a53e4d71690bf4ce88af9ea22
+C4Spectrum/Deployment.lean  sha256 e53e6f206b4000b58421acda29ddd3930f36fe05d56e186ed55a4611f195f15f
+C4Spectrum/EvenLayout.lean  sha256 efe0060ab1d897c6669f7452da4abff5295e82dd726cd95a06a809279ba344c1
+C4Spectrum/OddChoice.lean  sha256 4f87151d5bdde7ade138bfee84ebc81999c818939e1f982b75ad3cb6639d9fc5
+C4Spectrum/OddLayout.lean  sha256 d44f384ccaedb0d574790be918c355f5f0360f1ba9ef0fed9a8c82df30d0d642
+C4Spectrum/Filled.lean  sha256 9fac18f3aa1b88d813b3569d8243ff7ab8192c91734f704d30b0e35d6cc16bb1
+C4Spectrum/Replant.lean  sha256 ed326ac27063baa7f9102776dd150b5b1ac5a1a647170a1fe6871988eb8a0d73
+C4Spectrum/Gaps.lean  sha256 ec1afc57e2015e22ae8895b40b02fca2246049cfbc5ad3c2c71a2c9f457cd422
+C4Spectrum/Tips.lean  sha256 ace5f4b8e8de488e5219cf6b6c54785f9f5389bcf0bfc40408a17835b3932c63
+C4Spectrum/Charge.lean  sha256 220f0174264a3852d1d69f77ab740b38b03fe9eef351a34caebf13e7b087ed83
+C4Spectrum/Minimum.lean  sha256 89f562c1e672436ac7b71e0ada24e1f90e47e1b5102da25d1568022ca41e8199
+C4Spectrum/Slice.lean  sha256 fbe294e39cf8da29176d4bd828ae279cba4dedc4932d35b642d25b06212afb9d
+C4Spectrum/SlicePaths.lean  sha256 9973dbe649ed4b750e52731030765f9e75c62e97b338ec548efbbc0393868b6e
+C4Spectrum/Band.lean  sha256 8def238463cfcf75d04b12a3444ee5ec02e7d43095df2c06987ef960f3645018
+C4Spectrum/Cloth.lean  sha256 58496c802f7bceade2af0ec9f1c693a6616d2f7f9144345b7461e59b7657302f
+C4Spectrum/FrameCount.lean  sha256 42118f8b940a33a4bb7369e356424061d9f77536563d4be20ade63716565201d
+C4Spectrum/FramePaths.lean  sha256 489de01da46a21fd2c3e6f5b7c46b8d0d699cfe970c829f046f49f65838ecfd1
+C4Spectrum/FrameRoot.lean  sha256 5482d25ce65aee711bfed6d271f72cb6c92e0684e53e1b8d9add106440829433
+C4Spectrum/Sweep.lean  sha256 a64e2c272c868b9e48a48b04b9d0303857110c4866ba8048f74f9ac8d690465f
+C4Spectrum/SelectFrame.lean  sha256 c192249b5126017b8e6a42236ebed759f5aab923ac71f023364f5fd1d2b4857d
+C4Spectrum/Run.lean  sha256 06006f2efef8a9b85b7b95af8d951f1d8bbfb550167c71d688c07d28b1b48392
+C4Spectrum/TwentyThree.lean  sha256 4bfb32c1529b0b95d420d30559906beac52e820b6e770b7c04220d3426f15376
+C4Spectrum/Scale.lean  sha256 172c85fbdd65e7000f0aa95f3dc38a239de2152489990f30cfb5f17015e81813
+C4Spectrum/BaseChain.lean  sha256 3a313bfc5365a7136e2a7e89624acd80737e913e7244432c1ce5e6f0615494fb
+C4Spectrum/Staircase.lean  sha256 de54ca603d5767dc186f94c707188e71f120b45b65ce6d262119f75ff4f779dc
+C4Spectrum/EndCap.lean  sha256 4118502c81ea10dd59c2fec61e5b376dd5f1bf0def108283d2f9bc26e42209b2
+C4Spectrum/Projective.lean  sha256 93ba0c4d4aa6b7821bbefb015b3177bc89d1a0b37e113cbb4648d546421bca67
+C4Spectrum/Below.lean  sha256 9954c2f21726505d849963f8b3ea4d2bdaaf3b8c63b10f9015fed4526e38cb2b
+C4Spectrum/Replace.lean  sha256 a4b1c7271f13f6c067c6fc1bf17e42a46b12e1f2f2387d73a345b6b65b53c61a
+C4Spectrum/SplitBound.lean  sha256 ffd185888b3ff667623dc891511449df6aae10b0431bd6db209f26e10f61f000
+C4Spectrum/PairSlots.lean  sha256 dcbeeb9441e91e711f02f67038f13e779ae4ad7a789eaa7e2395a6aba9221e7d
+C4Spectrum/PairFan.lean  sha256 c5d2a58ce6251125c670b276782376806609464fe80c7be5cd610c37c550a8d0
+C4Spectrum/PairCount.lean  sha256 1205ac6047dd647e9b0600df57625a3d5535382873cbffdbc631cae830edfd1c
+C4Spectrum/Split.lean  sha256 380b562741d173f88f6ba88ecbf2c4949b8aa97dba4fb82d6b8afbfefd767cff
+C4Spectrum/Switch.lean  sha256 98d133006c5cbbf64a400314b56624a4fd3e5369186470e5a5c773f0a6fe820e
+C4Spectrum/SwitchCount.lean  sha256 d263820f7307cbc560c9cc3dacb0c33a5300e50e2fb2cf2c2edab0306f9879af
+C4Spectrum/SwitchPaths.lean  sha256 7592a61965a1bceb27ed2bac369890a76f416e2d4678a9c529e6b32c3956cbb6
+C4Spectrum/PencilBase.lean  sha256 2c8219f7e8dfd4f03e7910edeefbcaad4c01448b809b065e5329d21c1272aac9
+C4Spectrum/PencilSize.lean  sha256 27486ac8daa406b09c0edb81206db5109bfaec15e7cf3f694ba322c8f2f23120
+C4Spectrum/Cluster.lean  sha256 3227f6dcf77f86bd09c566055d93fb1efe5d0c39e1c32e0cf383ab8fa418e657
+C4Spectrum/ClusterCount.lean  sha256 c74d89f4d827748c4b913eaa4ab215ffb2a942285d1f3868002a1ee00af5bc1d
+C4Spectrum/SmallField.lean  sha256 87e2a55b91cf605dd2502d72e32e383194d11a95120dbf8bd30e971bfd68e506
+C4Spectrum/Lines.lean  sha256 d70a0d010e59ec65844d43369706a3f49b4f6823585001f15647ec7047b48d05
+C4Spectrum/Spots.lean  sha256 8646237e90266e78f893ba562182782012b0cf1daab6eb1d1f207694ad7ce616
+C4Spectrum/Pencil.lean  sha256 338f888e0833c4ea9e96583d8325497bfd73b31e249c5f3432580c237cde4e7d
+C4Spectrum/Price.lean  sha256 c79337ca306efc217a1c5b15f67744cb76394e565d167c662b0f303c61e29738
+C4Spectrum/SharpSplit.lean  sha256 f8fb1b33fc408c9666cb9531d27bef96c5a402cb6c78bf024c3d78cad7318728
+C4Spectrum/TriangleColour.lean  sha256 e6e97ac63a6bee72b284ceb8e84aef2eae15523c72fdfc2938cb91fa4740c151
+C4Spectrum/TriangleJoin.lean  sha256 0ebaf36b17268796d11b2a59e588e5e92a699d8d3540b986d37bf2c00a5c61ba
+C4Spectrum/TrianglePack.lean  sha256 e6869150c0134c9617ec48bb109bdc65e2e9338b14a1a643d440e8e35f85f477
+C4Spectrum/TriangleBlocks.lean  sha256 a8a5c36fc840f8c045329ef3b1854c981a22c4cd0649f008727eb0e00c03873b
+C4Spectrum/TriangleSlots.lean  sha256 d81777036f799ac1f3f8757e1a2905242fed4475a1852a96bfc8f6a55de8a0bb
+C4Spectrum/TriangleFan.lean  sha256 10cf0293cf8eec0a47375d8fef2d247ddab7c83ccf13283571c0c5e59e03b0e1
+C4Spectrum/TriangleBand.lean  sha256 e0b21e6e3e161d02e001e967e07430504b1ee2d8c257c65b4591189b75ecd17b
+C4Spectrum/TripleOptimum.lean  sha256 15867746509a5ada51060d703aa54fb4e4444a2332d2d35fb4f4e5c9246b442f
+C4Spectrum/SplitPaths.lean  sha256 6e2c59f318f2283967e493fcd65da3c4e0f14c430aaf4ec097d58099382a878c
+C4Spectrum/SplitPay.lean  sha256 180804c30031afc23fc111ae2c239732a39e48ada9eaa14a94d2644ae95663df
+C4Spectrum/SplitScarcity.lean  sha256 ef09f35686986b906a9fe91525ae8e3454fc82d89a5e9872da655a6e328859e4
+C4Spectrum/SplitFloor.lean  sha256 2a9273744c71f4f0b8685c53f4a1cfa0721c0fa532885243620a1a6ad6ab658d
+C4Spectrum/SplitFringe.lean  sha256 21c08f351bc519c97a9fe171afb8c04bc9f197d9d213084b5bb43c3a438ee76d
+C4Spectrum/SplitSpectrum.lean  sha256 712a499f7565225e44ad0d32ae2d575fb803fd34b058921eed419ab66731853a
+C4Spectrum.lean  sha256 0ae12e00ff93546269182fb6a13895ae72133a82ffe119584095401961707992
+Audit.lean  sha256 bd57e7f38645a084d0b690ef15797163d0947704dd96105d9197e2c24069ec64
+'C4Spectrum.Rooted.maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.arcs_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Free.node' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Rooted.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Rooted.realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Rooted.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Skeleton.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Skeleton.paths' depends on axioms: [propext, Quot.sound]
+'C4Spectrum.Skeleton.arcs_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Skeleton.low_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Leaves.rooted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.low_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.core_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.path_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.core_via_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.core_rooted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.box_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.deletion_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Blocks.cross_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Blocks.coarse_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Blocks.fine_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Blocks.exists_removal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.sparse_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.realize_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.prime_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.long_intervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Sparse.expose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Sparse.decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Sparse.union_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Sparse.paint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Sparse.small_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.wider_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.prime_65537' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.joined_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.above_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.largest_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.initial_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.two_walks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.common_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.square_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Realizes.extremal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Lift.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Lift.maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Lift.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Lift.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Polarity.meets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Polarity.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Polarity.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Polarity.absolute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Polarity.line_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Polarity.loops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Polarity.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Polarity.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Polarity.rooted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Polarity.two_columns_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Polarity.supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Polarity.recursion_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.recursion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.small_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.without_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.small_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Lift.Fits.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Lift.glue_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Lift.count_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Lift.pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Polarity.Cuts.old_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Polarity.Cuts.survive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Polarity.Cuts.reach_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Polarity.Cuts.safe_disturbed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Polarity.Cuts.reach_disturbed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Polarity.Cuts.near_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Polarity.Cuts.Layout.maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Polarity.Cuts.Layout.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Polarity.make_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Polarity.odd_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Polarity.even_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Polarity.select_unpaired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Polarity.ordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Polarity.make_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Polarity.adjusted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Polarity.filled_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.recursion_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.lift_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Gap.leaf_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Gap.leaf_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Gap.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Gap.outside_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Gap.fan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Gap.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Gap.local_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Gap.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.short_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.consecutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Minimum.paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Minimum.roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Minimum.centres_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Minimum.leaves_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Minimum.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Minimum.last_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Minimum.plain_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Minimum.bad_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Minimum.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Minimum.leaf_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Minimum.plain_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Minimum.triangle_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Minimum.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Realizes.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.least_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.successive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Polarity.Slice.enlarged_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Polarity.Slice.enlarged_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Polarity.Slice.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Polarity.baseline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Polarity.slice_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.lower_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.two_sided' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Polarity.mass_cloth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Polarity.Frame.active_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Polarity.Slice.new_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Polarity.complete_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Polarity.Frame.active_arcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Polarity.Frame.reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Polarity.Frame.induced_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Polarity.Frame.path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Polarity.Frame.rooted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Polarity.Frame.bare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Polarity.Frame.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Polarity.Frame.level_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Polarity.Frame.level_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Polarity.Frame.sweep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Polarity.Frame.column_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Polarity.Frame.first_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Polarity.Frame.from_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Polarity.Frame.plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Polarity.Frame.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.prime_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.available_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.chain_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.plain_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.sparse_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.plain_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.sparse_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Small.cover23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Small.frame23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Small.frame23b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Scale.step_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Scale.step_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Through.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.prev_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.earlier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.flexible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.square_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.largest_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.raised_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Polarity.degree_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Polarity.avoid_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Polarity.restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Polarity.last_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.projective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.expanded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.expanded_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.seed_polarity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.explicit_4161' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.explicit_4218' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.deep_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.old_paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.old_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Scheme.fits' depends on axioms: [propext, Quot.sound]
+'C4Spectrum.Replace.Scheme.paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.total_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Scheme.realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.hit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.split_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.PairSystem.scheme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.wire_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.PairSystem.realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Fan.free' depends on axioms: [propext]
+'C4Spectrum.Replace.Fan.system' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Fan.red_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Fan.blue_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Fan.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Fan.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Fan.at_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.split_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.split_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.full_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Switch.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Switch.card_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Switch.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Switch.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Switch.restored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Switch.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Rich.fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Rich.paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Rich.rooted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Rich.canCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.assembly_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Rich.realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Cluster.matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Cluster.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Cluster.linked' depends on axioms: [propext]
+'C4Spectrum.Replace.Cluster.active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Cluster.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Cluster.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Cluster.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Pencil.through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Pencil.shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Pencil.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Pencil.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Pencil.wires_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Pencil.labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Pencil.Plan.rich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Pencil.place' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Pencil.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Pencil.gap' depends on axioms: [propext, Quot.sound]
+'C4Spectrum.Replace.Pencil.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.pencil_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.stronger_4218' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.explicit_4225' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.linear_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.second_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.SplitAt.realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.top_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.sharp_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Triple.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Triple.pair_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Triple.colour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Triple.matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Triple.paint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Triple.Pack.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Triple.empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Triple.Paint.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Triple.Paint.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Triple.Paint.trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Triple.Paint.num' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Triple.Paint.cross_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Triple.Paint.group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Triple.merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Triple.Enough.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Triple.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Triple.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Triple.packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Triple.card_eligible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Triple.left_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Triple.pair_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Triple.pair_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Triple.Pack.used_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Triple.Pack.used_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Triple.Pack.rest_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Triple.Pack.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Triple.Pack.block_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Triple.Pack.block_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Triple.Pack.block_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Triple.Pack.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Triple.Pack.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Triple.Pack.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Triple.at_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Triple.at_spare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Triple.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Triple.source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Triple.Pack.share' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Triple.Pack.ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Triple.Pack.inhabited' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Triple.Pack.connections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Triple.nleaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Triple.leaf_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Triple.other_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Triple.hub_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Triple.blue_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Triple.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Triple.together' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Triple.partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Triple.front' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Triple.scheme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Triple.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Triple.count_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Triple.triangles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Triple.cut_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Triple.layer_drop' depends on axioms: [propext, Quot.sound]
+'C4Spectrum.Replace.Triple.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Triple.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.SplitAt.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.large_enough' depends on axioms: [propext, Quot.sound]
+'C4Spectrum.Replace.above_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.split_band_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.split_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.triple_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.explicit_4177' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Floor.across' depends on axioms: [propext, Quot.sound]
+'C4Spectrum.Replace.Floor.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Floor.centre' depends on axioms: [propext, Quot.sound]
+'C4Spectrum.Replace.Floor.inside' depends on axioms: [propext, Quot.sound]
+'C4Spectrum.Replace.Floor.lonely_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Floor.needs_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Floor.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Floor.from_centre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Floor.into_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Floor.side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Floor.reds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Floor.red_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Floor.red_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Floor.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Floor.twice_seen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Floor.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Floor.toll_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Floor.blue_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Floor.blue_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Floor.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Floor.outer_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Floor.toll_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Floor.bonus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Floor.neighbour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Floor.outer_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Floor.sole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Floor.low_meet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Floor.scarcity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Floor.unit_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Floor.overall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Floor.matched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Floor.floor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.SplitAt.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Fringe.away' depends on axioms: [propext]
+'C4Spectrum.Replace.Fringe.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Fringe.near' depends on axioms: [propext]
+'C4Spectrum.Replace.Fringe.scheme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Fringe.red_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Fringe.blue_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Fringe.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.Fringe.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.split_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.split_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.full_split_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4Spectrum.Replace.split_4177' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. Rebuilt all modules with warnings as errors and audited 341 declarations.

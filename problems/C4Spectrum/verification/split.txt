@@ -1,0 +1,8 @@
+Recounted 178169 pair assignments through q=128, including all guaranteed gains.
+Recomputed 1365 pencil targets over 18 field orders with h up to 10q.
+All pairs checked in 1012 pair constructions, all supported h and gains over 13 fields.
+All pairs checked in 383 pencil graphs covering six full gain intervals, including h>q.
+All pairs checked in 42 larger pencil graphs, both characteristics and the infinity group.
+Four automatic plans passed, including (4218,135666), (4225,135725) and (4260,135777).
+Negative controls passed: 2 added edges, 2 removed edges, 4 inadmissible inputs.
+PASS. All-pairs tests supplement the general Lean proofs.

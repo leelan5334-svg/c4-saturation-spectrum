@@ -1,0 +1,9 @@
+Cross-checked 68544 field products and differences, and 20188 prefix-pair counts over 22 fields.
+All 11638 nonzero right-hand sides for the 23-by-23 exceptional column cover passed.
+Verified 72 base windows, 53 to 64, and every one of the 65472 predecessor bridges through 65536.
+Recounted induced edges for 7750 nested deletions in 99 frames, both padding parities.
+Verified counts in 738 compact plans, including large fields and n=10^15+1. No large graph allocated.
+Checked every pair of vertices in 138 prescribed graphs plus 16 special transitions.
+Families: frame, odd_matching, plane, restore, seed, transfer, triangle_with_leaves.
+Key witnesses: (3393, 6782), (3393, 75262), (4161, 135138), (4161, 135200), (4218, 135538).
+PASS. Finite tests only. The general statements are verified independently in Lean.

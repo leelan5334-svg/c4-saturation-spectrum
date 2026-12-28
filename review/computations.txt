@@ -1,0 +1,113 @@
+[C4graphs]
+Completed 10 of 85 graphs.
+Completed 20 of 85 graphs.
+Completed 30 of 85 graphs.
+Completed 40 of 85 graphs.
+Completed 50 of 85 graphs.
+Completed 60 of 85 graphs.
+Completed 70 of 85 graphs.
+Completed 80 of 85 graphs.
+对 4177 点替换类每个边数的独立复核
+
+固定 q=64，h=16。使用 triples.plan 和 triples.make 生成图，未调用 Graph.audit。
+对照 GF(64) 的二进制多项式乘法检查所有旧边和新旧点之间允许的接边。
+逐字节精确计算邻接矩阵的平方和立方，核对非对角公共邻点数和每条缺边的三边路。
+边数从 135224 至 135308，共 85 张图，每个边数取一张。
+共核对 741,333,960 个无序点对，其中 729,836,350 个是非边。各张图中的点对分别计数。
+全部邻接矩阵按边数升序、行优先、每项一字节拼接。
+SHA-256 a508c858ca61c22a544d1bb07b7323006c57d2fcaae9c9be5dadf879b526e5b4
+负对照通过。删去一条匹配边被判为不饱和，增加一条跨匹配边被判为出现四环。
+有限检查只覆盖各边数的一张图。每个边数的存在性和上下界另有一般 Lean 证明。
+PASS.
+
+[C4finite]
+Small rooted graphs: all 2400 pairs with 5 <= n <= 100, b(n) <= m <= 2n-5.
+Negative control: original alternating matching for each even t=4,...,58 misses exactly the nonedge b_1 b_t. Modified construction passes.
+Affine model: 90 actual small induced graphs checked before/after padding, including deleted diagonal points and empty nonessential columns.
+Actual deletion set: p=40009, k=40009, induced edges=0, no diagonal points.
+Actual deletion set: p=40009, k=40009, induced edges=80018, no diagonal points.
+Actual deletion set: p=40009, k=80019, induced edges=80017, no diagonal points.
+Actual deletion set: p=65537, k=65537, induced edges=0, no diagonal points.
+Actual deletion set: p=65537, k=65537, induced edges=15, no diagonal points.
+Actual deletion set: p=65537, k=131075, induced edges=131074, no diagonal points.
+Actual deletion set: p=65537, k=112345, induced edges=123457, no diagonal points.
+Actual deletion set: p=65539, k=65542, induced edges=65535, no diagonal points.
+All 131075 choices of e checked at both k endpoints for p=65537.
+Exact arithmetic: 65500 column intervals at p=65537, both parities, no gaps.
+Single-prime inverse construction: 864 exact boundary/interior certificates checked.
+Global inverse construction: 144 compact certificates, including n=21347736573584, 23457321817437, 281487861809153 and the first integer beyond 2n-5. Large graphs were not materialized.
+PASS. These finite checks supplement the mathematical proof.
+All 281 single-group and endpoint graphs passed, for 14 prime powers q=7,...,32 (selected orders).
+All 180 multiple-group graphs passed, including empty and singleton centres and the largest permitted sizes.
+q=64: 32 positive even deletion counts; exact gapless deficit range [62,4596].
+q=67: 32 positive even deletion counts; exact gapless deficit range [65,4807].
+All 26 explicit graphs for q=64,67 passed, including all end cases above.
+Additional exact checks of every interval for q=71,81,97,101,121,125,128.
+PASS. Explicit graph checks test all pairs independently of the proof; they do not establish the infinite result.
+All 1007 (q,h) windows for 11 prime powers q=64,...,128 have no deficit gap through floor(q^3/200).
+Verified 781 matching edges, their common pole and all cross-nonadjacencies for 20 fields.
+All 1878 graphs for seven smaller fields passed. All h and all signed excesses -q through max(2h-5,floor(3(h-1)/2)) tested.
+Screened all 33867 labelled graphs of orders 1 to 6 and checked 2244 lifts of saturated graphs in two characteristics.
+q=64: 22 endpoint, overlap, rounding and exceptional cases passed.
+q=67: 22 endpoint, overlap, rounding and exceptional cases passed.
+All 44 large witnesses passed. Families: adjusted windmill, base, deleted columns, hub, interval lift, root, two columns, windmill.
+All 30 adjusted lifts passed, including eight edge deletions, t=q and a universal vertex.
+All 50 targets from two 13-vertex, 24-edge seeds passed, including the full endpoint.
+Verified 32 selected targets from the 57-vertex polarity graph, including every excess 216 through 224.
+PASS. Every constructed graph above was tested for all unordered pairs. The finite checks supplement the proof.
+n=5: 548 labelled C4-free graphs. Saturated counts {5: 72, 6: 15}.
+  Credit checks by case {'leaf': 60, 'open': 12, 'triangle': 15}.
+n=6: 7984 labelled C4-free graphs. Saturated counts {6: 120, 7: 900}.
+  Credit checks by case {'leaf': 570, 'open': 360, 'triangle': 90}.
+n=7: 163440 labelled C4-free graphs. Saturated counts {8: 5040, 9: 6615}.
+  Credit checks by case {'leaf': 3780, 'open': 7140, 'triangle': 735}.
+n=8: 4599908 labelled C4-free graphs. Saturated counts {9: 10080, 10: 89040, 11: 90720}.
+  Credit checks by case {'leaf': 51240, 'open': 115920, 'triangle': 22680}.
+q=3, n=13: 24 to 18 in 6 steps, largest drop 2.
+q=4, n=21: 50 to 30 in 13 steps, largest drop 3.
+q=5, n=31: 90 to 45 in 22 steps, largest drop 4.
+q=7, n=57: 224 to 84 in 46 steps, largest drop 6.
+q=8, n=73: 324 to 108 in 61 steps, largest drop 7.
+q=9, n=91: 450 to 135 in 78 steps, largest drop 8.
+q=11, n=133: 792 to 198 in 118 steps, largest drop 9.
+q=13, n=183: 1274 to 273 in 166 steps, largest drop 12.
+Verified all pairs after 510 fixed-order transitions, crossing 2337 thresholds with multiplicity.
+An unsaturated 13-vertex seed with 20 edges passed all 42 lifts.
+PASS. Finite checks only. The general bound is proved in Lean.
+Cross-checked 68544 field products and differences, and 20188 prefix-pair counts over 22 fields.
+All 11638 nonzero right-hand sides for the 23-by-23 exceptional column cover passed.
+Verified 72 base windows, 53 to 64, and every one of the 65472 predecessor bridges through 65536.
+Recounted induced edges for 7750 nested deletions in 99 frames, both padding parities.
+Verified counts in 738 compact plans, including large fields and n=10^15+1. No large graph allocated.
+Checked every pair of vertices in 138 prescribed graphs plus 16 special transitions.
+Families: frame, odd_matching, plane, restore, seed, transfer, triangle_with_leaves.
+Key witnesses: (3393, 6782), (3393, 75262), (4161, 135138), (4161, 135200), (4218, 135538).
+PASS. Finite tests only. The general statements are verified independently in Lean.
+Recounted 178169 pair assignments through q=128, including all guaranteed gains.
+Recomputed 1365 pencil targets over 18 field orders with h up to 10q.
+All pairs checked in 1012 pair constructions, all supported h and gains over 13 fields.
+All pairs checked in 383 pencil graphs covering six full gain intervals, including h>q.
+All pairs checked in 42 larger pencil graphs, both characteristics and the infinity group.
+Four automatic plans passed, including (4218,135666), (4225,135725) and (4260,135777).
+Negative controls passed: 2 added edges, 2 removed edges, 4 inadmissible inputs.
+PASS. All-pairs tests supplement the general Lean proofs.
+Triangle systems: 4655 holes, 1959584 triples, no repeated or forbidden pair.
+Recounted 82394 gains through q=128, 14006 using triples, 57249 using cuts.
+All pairs checked in 366 low-gain splits, including h=0 and h=q.
+Every vertex pair checked in 820 graphs on 16 fields, 87 using triples.
+Ten direct tests at order 4177 passed, including the minimum 135224 and maximum 135308.
+All pairs checked in 36 larger graphs and automatic plan (4177,135308).
+Negative controls passed: a repeated pair and a removed incidence were both detected.
+Complete splits q=4 r=1: 16 C4-free, 1 saturated, gain counts [(0, 1)].
+Complete splits q=4 r=2: 378 C4-free, 32 saturated, gain counts [(2, 32)].
+Complete splits q=4 r=3: 10944 C4-free, 915 saturated, gain counts [(3, 375), (4, 540)].
+Complete splits q=4 r=4: 401638 C4-free, 12696 saturated, gain counts [(5, 4584), (6, 7536), (7, 576)].
+Complete splits q=5 r=3: 59392 C4-free, 4278 saturated, gain counts [(3, 1038), (4, 3240)].
+PASS. Full-graph checks are independent of the Lean proof.
+
+[C4pdf]
+Long intervals in the edge spectrum of C4-saturated graphs
+  saturation-intervals.pdf   sha256 aedee215b5094d626a0edfd50a3eacaabb423f275f7743c37fee433aa78918de
+  16 页，37264 个字符，最小文字页边距 26.5 pt。
+  87 个内部跳转，13 个外链框，101 个命名目标。
+  嵌入字体资源 20 项。标准字体资源 无。

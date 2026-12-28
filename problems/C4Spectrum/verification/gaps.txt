@@ -1,0 +1,19 @@
+n=5: 548 labelled C4-free graphs. Saturated counts {5: 72, 6: 15}.
+  Credit checks by case {'leaf': 60, 'open': 12, 'triangle': 15}.
+n=6: 7984 labelled C4-free graphs. Saturated counts {6: 120, 7: 900}.
+  Credit checks by case {'leaf': 570, 'open': 360, 'triangle': 90}.
+n=7: 163440 labelled C4-free graphs. Saturated counts {8: 5040, 9: 6615}.
+  Credit checks by case {'leaf': 3780, 'open': 7140, 'triangle': 735}.
+n=8: 4599908 labelled C4-free graphs. Saturated counts {9: 10080, 10: 89040, 11: 90720}.
+  Credit checks by case {'leaf': 51240, 'open': 115920, 'triangle': 22680}.
+q=3, n=13: 24 to 18 in 6 steps, largest drop 2.
+q=4, n=21: 50 to 30 in 13 steps, largest drop 3.
+q=5, n=31: 90 to 45 in 22 steps, largest drop 4.
+q=7, n=57: 224 to 84 in 46 steps, largest drop 6.
+q=8, n=73: 324 to 108 in 61 steps, largest drop 7.
+q=9, n=91: 450 to 135 in 78 steps, largest drop 8.
+q=11, n=133: 792 to 198 in 118 steps, largest drop 9.
+q=13, n=183: 1274 to 273 in 166 steps, largest drop 12.
+Verified all pairs after 510 fixed-order transitions, crossing 2337 thresholds with multiplicity.
+An unsaturated 13-vertex seed with 20 edges passed all 42 lifts.
+PASS. Finite checks only. The general bound is proved in Lean.

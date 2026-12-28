@@ -1,0 +1,11 @@
+All 1007 (q,h) windows for 11 prime powers q=64,...,128 have no deficit gap through floor(q^3/200).
+Verified 781 matching edges, their common pole and all cross-nonadjacencies for 20 fields.
+All 1878 graphs for seven smaller fields passed. All h and all signed excesses -q through max(2h-5,floor(3(h-1)/2)) tested.
+Screened all 33867 labelled graphs of orders 1 to 6 and checked 2244 lifts of saturated graphs in two characteristics.
+q=64: 22 endpoint, overlap, rounding and exceptional cases passed.
+q=67: 22 endpoint, overlap, rounding and exceptional cases passed.
+All 44 large witnesses passed. Families: adjusted windmill, base, deleted columns, hub, interval lift, root, two columns, windmill.
+All 30 adjusted lifts passed, including eight edge deletions, t=q and a universal vertex.
+All 50 targets from two 13-vertex, 24-edge seeds passed, including the full endpoint.
+Verified 32 selected targets from the 57-vertex polarity graph, including every excess 216 through 224.
+PASS. Every constructed graph above was tested for all unordered pairs. The finite checks supplement the proof.

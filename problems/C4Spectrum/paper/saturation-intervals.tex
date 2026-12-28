@@ -1,0 +1,1278 @@
+% Standalone source. Run Tectonic, or run XeLaTeX twice.
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,top=26mm,bottom=26mm,left=27mm,right=27mm,
+            headheight=14pt,headsep=8mm,footskip=13mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array,xcolor,fancyhdr,microtype}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{accent}{HTML}{315787}
+\definecolor{ink}{HTML}{192D3D}
+\definecolor{quiet}{HTML}{546773}
+\hypersetup{pdftitle={Long intervals in the edge spectrum of C4-saturated graphs},pdfauthor={},pdfsubject={Research note},
+            linkcolor=accent,citecolor=accent,urlcolor=accent}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{quiet}\scshape The saturation spectrum}
+\fancyhead[R]{\small\color{quiet}\nouppercase{\leftmark}}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyfoot[C]{\small\color{quiet}\thepage}
+\fancypagestyle{opening}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}%
+  \fancyfoot[C]{\small\color{quiet}\thepage}}
+\setlength{\parindent}{1.35em}
+\setlength{\parskip}{1.2pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 1pt}
+\renewcommand{\arraystretch}{1.10}
+\emergencystretch=1.3em
+\widowpenalty=9500
+\clubpenalty=9500
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\N}{\mathbb N}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\articletop}{%
+\thispagestyle{opening}
+\noindent{\small\color{accent}\bfseries RESEARCH NOTE}\hfill
+{\small\color{quiet}\sffamily Working draft \enspace / \enspace 27 December 2026}\par
+\vspace{3pt}\noindent{\color{accent}\rule{\linewidth}{1.05pt}}\par
+\vspace{8pt}\noindent{\fontsize{21}{25}\selectfont\color{ink}\bfseries
+Long intervals in the edge spectrum\\[2pt]of $C_4$-saturated graphs\par}\vspace{12pt}}
+\newenvironment{summarytext}{\begin{list}{}{\setlength{\leftmargin}{1.5em}%
+   \setlength{\rightmargin}{1.5em}\setlength{\topsep}{0pt}\setlength{\parsep}{0pt}}%
+   \item\relax\small\noindent\textcolor{accent}{\textbf{Abstract.}}\enspace}
+   {\end{list}\vspace{2pt}}
+
+\newcommand{\Spec}{\mathcal S}
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\iv}[2]{[#1,#2]_{\mathbb Z}}
+\newcommand{\adj}{\mathrel{\sim}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\ol}[1]{\overline{#1}}
+\begin{document}
+\articletop
+\begin{summarytext}
+We study the set of all edge counts of maximal four-cycle-free graphs
+of a fixed order. From $n=3393$ onwards we give a gapless interval
+starting at the minimum and ending at $(1/2-o(1))n^{3/2}$.
+At every order $n\ge5$ successive attainable counts differ by at most
+$\floor{\sqrt{n-3}}$. At $N=q^2+q+1$ the interval reaches
+$E-q+2$, where $E=q(q+1)^2/2$ and $q\ge59$ is a prime power.
+For $h$ additional vertices we give three constructions, including
+one using an independent finite field which gives a gain over $E$
+of at least $(1-o(1))h\sqrt q$ when $\sqrt q=o(h)$ and $h\le q$.
+For splits of one absolute point into $r$ new vertices we determine
+the complete spectrum whenever $q\ge\floor{r(r+5)/6}$.
+\end{summarytext}
+
+\section{Results and background}
+
+A finite simple graph is $C_4$-saturated if it contains no four-cycle
+and acquires one upon adding any missing edge. A cycle need not be
+induced. Equivalently, in a $C_4$-free graph every pair of distinct
+nonadjacent vertices must be joined by a three-edge path.
+A three-edge walk between these endpoints is automatically simple.
+We study the set $\Spec(n)$ of sizes (edge counts) of such graphs on
+$n$ vertices. All intervals of sizes below are integer intervals.
+Write
+\[
+ b(n)=\floor{(3n-5)/2},\qquad e(n)=\ex(n,C_4),\qquad
+ J(n)=\max\{m:\iv{b(n)}m\subseteq\Spec(n)\}.
+\]
+For $n\ge5$ the minimum is $b(n)$ by the theorem of Ollmann and
+Tuza~\cite{Tuza,Survey}. The maximum is $e(n)$ by maximality.
+For the general spectrum question see West~\cite{West}.
+Chodok, Songsuwan and Kaemawichanurat~\cite{CSK} considered
+sizes near the minimum. We connect that range to dense graphs and
+also bound the distance between any two successive sizes.
+
+\begin{theorem}\label{thm:initial}
+For $n\ge3393$ let $q$ be the largest prime power at most $\sqrt n$.
+Then
+\begin{equation}\label{eq:main}
+ J(n)\ \ge\ \floor{\frac{3(n-1)+q^3-3q^2-2q+4}{2}}.
+\end{equation}
+Consequently $J(n)\sim e(n)\sim n^{3/2}/2$.
+\end{theorem}
+
+\begin{theorem}\label{thm:gap}
+If $n\ge5$ and $u<v$ are consecutive members of $\Spec(n)$, then
+\begin{equation}\label{eq:gap}
+                    (v-u)^2+3\le n .
+\end{equation}
+\end{theorem}
+
+For a prime power $q$ put $N=N_q=q^2+q+1$ and $E=E_q=q(q+1)^2/2$.
+The polarity construction and F\"uredi's bound give $e(N)=E$ for
+$q\ge14$~\cite{HMY}. The next result makes the interval explicit
+in a neighbourhood of $N$.
+
+\begin{theorem}\label{thm:near}
+For prime powers $q\ge59$ we have
+\begin{align}
+ J(N-d)&\ge E-(q+1)d-q &&(0\le d\le q),\label{eq:before}\\
+ J(N)&\ge E-q+2,\qquad E\in\Spec(N),\label{eq:at}\\
+ J(N+h)&\ge E+\min\left\{\floor{(h+1)^2/2},q+\floor{(h+2)/2}\right\}
+  &&(1\le h\le q).\label{eq:pairs}
+\end{align}
+If $q\ge64$ we also have
+\begin{equation}\label{eq:seed}
+ J(N+h)\ge E+2h+e(h)\qquad(1\le h\le q).
+\end{equation}
+\end{theorem}
+
+There is no assumption on gaps in $\Spec(h)$ in~\eqref{eq:seed}.
+The proof starts with an arbitrary $C_4$-free graph on $h$ vertices
+and uses it to realize every gain up to the one it certifies.
+For $h\ge1$ and $q\ge\floor{(h+1)(h+6)/6}$, Theorem~\ref{thm:fullsplit}
+strengthens~\eqref{eq:pairs} by determining all sizes from splitting
+one absolute point. For larger $h$ a second field can give a stronger result.
+
+\begin{theorem}\label{thm:field}
+Let $q\ge59$ and $a\ge5$ be prime powers with $a^2\le q$.
+For any $h\ge a+3$ put
+\[
+ c=\floor{(a-1)/2},\quad
+ T=\min\{(a+1)c,\floor{(h-a-1)/2}\},\quad D=\ceil{T/c}.
+\]
+Then
+\begin{equation}\label{eq:large}
+ J(N+h)\ge E+a(1+2T)+3T+2+
+ \ceil{\frac{3(h-a-1-2T)}2}+\floor{\frac{a+1-D}2}.
+\end{equation}
+In particular, when $\sqrt q=o(h)$ and $h\le q$,
+\begin{equation}\label{eq:gain}
+                  J(N+h)\ge E+(1-o(1))h\sqrt q .
+\end{equation}
+\end{theorem}
+
+For example, take $q=64$ and $a=8$. The two fields need no
+compatibility. One may also take $q=67$ with the same $a$.
+Table~\ref{tab:examples} gives some exact integer intervals.
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{rrrl}
+\toprule
+Order & Minimum & Through & Construction\\
+\midrule
+$3\,393$&$5\,087$&$75\,262$&Theorem~\ref{thm:initial}\\
+$4\,160$&$6\,237$&$135\,071$&One below $N_{64}$\\
+$4\,161$&$6\,239$&$135\,138$&Also $135\,200$ at $N_{64}$\\
+$4\,171$&$6\,254$&$135\,260$&Ten extra vertices, \eqref{eq:pairs}\\
+$4\,177$&$6\,263$&$135\,308$&Triangles, \eqref{eq:threebound}\\
+$4\,218$&$6\,324$&$135\,666$&$T=24$, $D=8$\\
+$4\,225$&$6\,335$&$135\,725$&$T=27$, $D=9$\\
+\bottomrule
+\end{tabular}
+\caption{Every integer between the two given counts is attained.
+No row asserts the first missing value.}\label{tab:examples}
+\end{table}
+
+Theorems~\ref{thm:initial}--\ref{thm:field} leave the full spectrum
+open. Combining~\eqref{eq:at} with the stability theorem of He,
+Ma and Yang~\cite{HMY} shows that the number of missing sizes at $N$
+is of order $\sqrt N$ for even prime powers. We give the details,
+including the distinction between total and consecutive missing
+sizes, in Section~\ref{sec:external}.
+
+\section{Operations and the range of small sizes}
+
+Call a vertex a \emph{root} if its distance to every vertex is at most
+two. We use two operations on a saturated graph with root $o$.
+
+\begin{lemma}\label{lem:ops}
+Attaching a triangle at $o$ with two new vertices preserves
+$C_4$-saturation and the root. If $oa$ is an edge with no common
+neighbour of its endpoints, adding one vertex adjacent precisely to
+$o,a$ also preserves both properties.
+\end{lemma}
+\begin{proof}
+In the first operation no cycle uses vertices on both sides of the
+cut vertex $o$. For a new vertex $u$ and an old neighbour $w$ of
+$o$, take the path from $u$ through the other new vertex and $o$ to
+$w$. For an old vertex at distance two use $uo$ followed by a
+two-edge path. In the second operation a four-cycle through the new
+vertex would require a common neighbour of $o,a$. For a nonadjacent
+old vertex use the same paths as before with $a$ in place of the
+other new vertex. All old nonedges keep their paths, and the new
+vertices are adjacent to $o$.
+\end{proof}
+
+Use the parameter
+\begin{equation}\label{eq:Q}
+               Q=2m-3(n-1)\equiv n-1\pmod2 .
+\end{equation}
+The first operation preserves $Q$ and the second increases it by one.
+
+\begin{lemma}\label{lem:low}
+For $n\ge5$, $\iv{b(n)}{2n-5}\subseteq\Spec(n)$.
+\end{lemma}
+\begin{proof}
+For $u\ge0$ start with a path $x,y,z$ and $2u+1$ internally disjoint
+paths $x,a_i,b_i,z$, indexed by $0\le i\le2u$. Match distinct $a_i,a_j$
+when $i+j=2u$, and distinct $b_i,b_j$ when $i+j=2u+1$. Only $a_u$
+and $b_0$ are unmatched in their respective columns. The graph has
+$4u+5$ vertices and $8u+5$ edges. Both $x$ and $y$ are roots.
+
+A four-cycle avoiding $x,y,z$ would require both matchings to use
+the same index pair. One through $y$ would give a second common
+neighbour of $x,z$. One through $x$ but avoiding $y$ would give two
+$a$-vertices another common neighbour besides $x$, which the matching
+and the vertical edges forbid. The case of $z$ is identical.
+
+The nonedges $xz,ya_i,xb_i$ have paths $x,a_0,b_0,z$,
+$y,z,b_i,a_i$ and $x,y,z,b_i$, and the other side works in the same
+way. For $i\ne j$ use $a_i,b_i,z,b_j$. For nonadjacent $a_i,a_j$ at
+least one has a partner, say $a_h$ is matched to $a_i$. Use
+$a_i,a_h,x,a_j$, and likewise on the $b$ side. This proves saturation.
+
+Apply the second operation of Lemma~\ref{lem:ops} to the first $j$
+edges of the list $xa_u,yx,yz$, where $0\le j\le3$. The unmatched
+vertex makes the first step legal, and $y$ remains a root via $x$.
+The first added vertex misses $y$ and the second misses $z$, so the
+last two edges still meet the hypothesis when used. Attach $d$
+triangles at $y$. The resulting order and size are
+\[
+                 4u+5+j+2d,\qquad 8u+5+2j+3d.
+\]
+Given $n,m$ in the stated range, put $w=2m+5-3n$. When $w\ge0$
+take $u=\floor{w/4}$, $j=w-4u$, $d=2n-5-m$. Substitution gives
+the required graph. The only exception is $w=-1$, when $n$ is even
+and $m=b(n)$. Take a triangle with one pendant leaf at each vertex.
+Two leaves are joined through their distinct neighbours, and a leaf
+reaches either nonadjacent triangle vertex via the third triangle
+vertex in three steps. The graph has six vertices and six edges.
+Attach $(n-6)/2$ triangles at one triangle vertex.
+\end{proof}
+
+\begin{remark}
+The two-column idea is related to~\cite{CSK}. Using an odd number
+of paths throughout avoids an issue with their even parameter $t\ge4$.
+With their indexing from one, the unmatched $b_1,b_t$ have
+neighbourhoods $\{z,a_1\}$ and $\{z,a_t\}$. No edge joins these
+neighbourhoods since $a_1,a_t$ are not matched. Thus this pair has
+no three-edge path in that construction. The interval in
+Lemma~\ref{lem:low} is an inclusion. Already for $n=5$, two
+triangles sharing one vertex also give the size six.
+\end{remark}
+
+\subsection*{A short proof of the minimum bound}
+
+We include the reverse inequality for completeness. Call $v$ a
+centre if it supports a leaf or a triangle whose other two vertices
+have degree two. Distinct centres are adjacent. Indeed, take an
+outer vertex of each attached piece. Its only possible neighbour
+besides the centre is the other outer vertex, which itself has no
+neighbour outside the piece. If the chosen vertices coincide or are
+adjacent, inspection of these neighbourhoods gives the assertion.
+Otherwise a three-edge path between them has to use both centres.
+Thus there are at most three centres, since a clique on four vertices
+contains a four-cycle. No centre has two leaves, for they would have
+no three-edge path. In particular there are at most three leaves.
+
+If the minimum degree is at least three there is nothing to show.
+There are no isolated vertices. Choose $o$ to be a leaf if possible,
+then a degree-two vertex with nonadjacent neighbours if possible,
+and otherwise any degree-two vertex. Put $S=\{o\}\cup N(o)$, let $Y$
+be the distance-two layer, and let $Z$ contain the remaining vertices.
+Every vertex in $Z$ has a neighbour in $Y$.
+
+Give each edge two units, one to each endpoint, with two exceptions.
+Give both units of every $S,Y$ edge to $Y$. On a $Y,Z$ edge whose
+$Z$ endpoint has degree at most two, give both units to that endpoint.
+The total on $S$ is twice the number of internal edges. In $Z$ only
+leaves can receive less than three, and each receives two.
+Every vertex of $Y$ receives at least two.
+
+In the first two cases $N(o)$ is independent. A three-edge path
+from $o$ to $y\in Y$ has its penultimate vertex in $Y$, so $y$
+receives at least three. If $o$ is a leaf, $S$ is short of three
+units per vertex by four and at most two more leaves remain.
+In the second case the shortage is five and there are no leaves.
+In the last case $S$ is a triangle, short by three. A vertex
+$y\in Y$ receiving only two units has a single neighbour in $S$
+and all its other neighbours in $Z$ of degree two. Each such
+neighbour lies in a triangle, whose third vertex also neighbours
+$y$ and cannot lie in $S$. Thus $y$ is a centre, and there are
+at most three such vertices. In all cases $2m\ge3n-6$, which by
+integrality is the claimed lower bound.
+
+\section{A bound for every gap}\label{sec:step}
+
+The following operation works at fixed order even when the current
+graph is very far from extremal.
+
+\begin{proof}[Proof of Theorem~\ref{thm:gap}]
+We prove that whenever $b(n)\le r<e(n)$ there is a saturated size
+$m>r$ with $(m-r)^2+3\le n$. If $r=b(n)$, take a universal vertex
+and a maximum matching on the other vertices. This graph is
+$C_4$-free. For a nonedge, one endpoint has a partner, so that a
+three-edge path runs through that partner and the universal vertex.
+The size is $\floor{3(n-1)/2}=b(n)+1$.
+
+Now let $r\ge\floor{3(n-1)/2}$. Among the saturated graphs of size
+greater than $r$ choose one with largest possible maximum degree.
+Write $m$ for its size. Fix a vertex $v$ of maximum degree and put
+$A=N(v)$, $B=V\setminus(\{v\}\cup A)$. If $B$ is empty then $A$
+induces at most a matching, contradicting $m>r$.
+Choose $u$ of minimum degree $d$ in $G[B]$. It has at most one
+neighbour in $A$, since otherwise it shares two neighbours with $v$.
+In $G[B]$, nonreturning two-step walks from a fixed vertex have
+distinct endpoints. Hence
+\[
+             d_G(u)\le d+1,\qquad |B|\ge 1+d(d-1).
+\]
+
+Delete all edges at $u$, add $uv$, then greedily complete the graph
+to a maximal $C_4$-free graph. The first two operations leave $u$ a
+leaf and preserve $C_4$-freeness. The degree of $v$ has increased,
+so the resulting size $m'$ is at most $r$. With $g=m-r$ we get
+\[
+        1\le g\le m-m'\le d_G(u)-1\le d,\qquad |A|\ge g+1 .
+\]
+Consequently $n=1+|A|+|B|\ge 1+(g+1)+1+g(g-1)=g^2+3$.
+Take $r$ to be the smaller of two successive attainable sizes.
+\end{proof}
+
+The proof gives an algorithm. Starting from any $C_4$-free graph
+of size greater than $r$, complete it and repeat the operation as
+long as the size stays above $r$. The maximum degree increases at
+each step. The size itself need not be monotone.
+
+\section{A variable set of full columns}\label{sec:plane}
+
+Use the field $K=\F_q$. Our polarity graph has a vertex $z$, poles
+$P_i$ for $i\in K$, and affine points $A(i,u)$ for $i,u\in K$.
+In addition to the edges $zP_i$ and $P_i A(i,u)$, take
+\begin{equation}\label{eq:affine}
+        A(i,u)\adj A(j,v)\quad\Longleftrightarrow\quad u+v=ij
+                 \quad\mbox{for distinct points}.
+\end{equation}
+Temporarily allow loops at $z$ and at $2u=i^2$. Each point then
+has $q+1$ neighbours. Two distinct points have a unique common
+neighbour. For two affine points in different columns its coordinates
+$(d,w)$ satisfy $(i-j)d=u-v$ and $w=id-u$. Two in the same column
+share their pole. Two poles share $z$, a pole and an affine point
+share the unique prescribed point of the pole's column, and $z$
+shares the appropriate pole with each affine point and itself
+with each pole. There are $q+1$ loops, one in each column and one
+at $z$ in odd characteristic, and the entire zeroth column and $z$
+in characteristic two.
+
+Remove the loops. We have $N$ vertices, $E$ edges, no four-cycle,
+diameter two and no triangle on an edge incident with a formerly
+looped (absolute) point. For $q\ge3$ this graph is saturated. For
+a nonedge $xy$, choose a neighbour of $x$ not adjacent to $y$,
+then use a two-edge path to $y$.
+
+\begin{lemma}\label{lem:columns}
+Call $F\subseteq K$ a covering set if for all $i,j\in K$ and
+$\eta\ne0$ there exist $c,d\in F$ satisfying
+\begin{equation}\label{eq:cover}
+       (c-j)(d-i)=\eta,\qquad c\ne i,\quad d\ne j,\quad c\ne d.
+\end{equation}
+If $2|F|\ge q+7$ then $F$ is a covering set. For any two distinct
+nonadjacent affine points there is a three-edge path whose two
+internal points lie in distinct columns of a covering set.
+\end{lemma}
+\begin{proof}
+Remove $i,j$ from $F$ to obtain $F'$. The map $c\mapsto i+\eta/(c-j)$
+is injective there. Its image meets $F'$ in at least $2|F'|-q\ge3$
+points. At most two are fixed points by the quadratic equation
+$(c-j)(c-i)=\eta$. This proves the first assertion.
+For $A(i,u),A(j,v)$ take $\eta=ij-u-v\ne0$. The intermediate points
+$A(c,ic-u)$ and $A(d,jd-v)$ are adjacent by~\eqref{eq:cover}.
+\end{proof}
+
+\subsection*{The construction}
+
+Keep $z$ and a set $C$ of $s$ columns with their poles.
+Include $0,1$ and, in odd characteristic, $1/2$ in $C$.
+Choose disjoint $F,B\subseteq C\setminus\{0,1\}$, where $F$ covers
+and $|B|=b$. Choose $T\subseteq K\setminus\{0\}$ of size $t$ with
+$2t<q$, $t+2\le |F|$, and $2u\ne i^2$ on $B\times T$.
+Delete the affine points in an arbitrary subset $R$ of $B\times T$.
+Now choose $U\subseteq K$ of size $1\le k\le q$ containing zero.
+Add a vertex $w$ adjacent to $P_1$ and all $A(0,u)$ with $u\in U$.
+Delete the edges
+\begin{equation}\label{eq:slice}
+ A(0,u)A(1,-u)\quad(u\in U),\qquad P_0 A(0,u)\quad(u\in U\setminus\{0\}).
+\end{equation}
+This last modification gains one vertex and $2-k$ edges.
+
+\begin{lemma}\label{lem:rooted}
+The resulting graph is $C_4$-saturated with root $P_1$. The edge
+$P_1z$ is in no triangle.
+\end{lemma}
+\begin{proof}
+No two neighbours of $w$ retain a common old neighbour. Two
+zeroth-column points could only share $P_0$, and $P_1,A(0,u)$
+could only share $A(1,-u)$. This proves $C_4$-freeness.
+
+For original affine nonedges apply Lemma~\ref{lem:columns}. The
+columns in $F$ are intact. A removed matching edge now has a path
+via $w,P_1$, and a removed spoke has one via $A(0,0),w$ starting
+from $P_0$. Poles $P_i,P_j$ with $i,j\ne0$ use $A(i,u),A(j,ij-u)$
+with $u,ij-u\notin T$, possible since $2t<q$. From $P_0$ to
+$P_i$ for $i\notin\{0,1\}$ use $A(0,0),A(i,0)$, and to $P_1$ use
+$A(0,0),w$.
+
+From $P_i$ to $A(j,v)$ in a different column use $z,P_j$.
+If the last spoke is missing, $j=0$ and $i\ne0$. Choose
+$c\in F\setminus\{i\}$ with $v+ic\notin T$ and use
+$A(i,v+ic),A(c,-v)$. Such a choice exists by $|F|\ge t+2$.
+From $z$ to $A(j,v)$ use $P_c,A(c,cj-v)$ with $c\in F\setminus\{j\}$.
+
+From $w$ to $z$ use $A(0,0),P_0$, and to another pole use $P_1,z$.
+To $A(j,v)$ use $P_1,A(1,j-v)$. A missing last edge would mean
+that the target already neighbours $w$, except when it is a
+suppressed loop. In that case $j=1$, $v=1/2$, and we can use
+$A(0,0),A(1/2,0)$.
+Finally $P_1$ reaches all poles via $z$, and other affine columns
+via column one, or via $w$ where its matching was cut.
+No neighbour of $P_1$ is also a neighbour of $z$.
+\end{proof}
+
+\section{Joining the intervals}\label{sec:join}
+
+With $Q$ as in~\eqref{eq:Q}, define
+\[
+ A(q,s)=qs^2-(q+1)s-q,\qquad
+ D(q,s,b,t)=A(q,s)-q+2-(2s-b-1)bt.
+\]
+Here $A(q,s)$ is a numerical endpoint, distinct in use from the
+affine point notation $A(i,u)$. Let $\lambda=s$ in odd characteristic
+and $\lambda=q$ in characteristic two. Before deletions and the
+addition of $w$ the order is $s(q+1)+1$ and twice the size is
+$qs^2-\lambda+2s(q+1)$. Each deleted point has degree $s+1$.
+Writing $d=|R|$ and $e_R$ for the number of induced edges, deletion
+costs $(s+1)d-e_R$. We have $2e_R\le bd$ since each point has
+at most one affine neighbour per column.
+
+After adding $w$, suppose $s(q+1)+2-d\le n$. Use the second operation
+of Lemma~\ref{lem:ops} on $P_1z$ if $p=(n+d-s(q+1)-2)\bmod2$ is one,
+then pad with triangles at $P_1$. Direct substitution gives
+\begin{equation}\label{eq:height}
+ \begin{split}
+  Q&=H(R)-2k,\\
+  H(R)&=A(q,s)+q-\lambda+1+p-(2s-1)d+2e_R.
+ \end{split}
+\end{equation}
+Thus every $Q\equiv n-1\bmod2$ in $[H(R)-2q,H(R))$ is realized.
+
+Start with any feasible $R_0$ and enlarge it one point at a time
+until all of $B\times T$ has been deleted. At each step $H$ drops
+by at most $2s\le2q$ because $e_R$ is nondecreasing.
+Also $H(B\times T)-2q\le D(q,s,b,t)$. For a target
+$D(q,s,b,t)\le Q<H(R_0)$ take the first deletion set for which
+$H(R)-2q\le Q$. The upper inequality $Q<H(R)$ still holds.
+In particular the available upper endpoint for $Q$ is at least
+\begin{equation}\label{eq:end}
+ \begin{cases}
+ A(q,s)& n\ge s(q+1)+2,\\
+ A(q,s)-2s+1& n=s(q+1)+1.
+ \end{cases}
+\end{equation}
+In the second case begin with one deletion, and in the first with
+none. We always use $bt>0$.
+
+\subsection*{Column counts and small fields}
+
+For $q\ge17$ set
+\[
+ s_0(q)=\floor{(q+18)/2},\qquad s_0(q)\le s\le q,\qquad
+ b=3,\qquad t=\floor{(q-1)/2}.
+\]
+Take $F=C\setminus(B\cup\{0,1\})$. Its size is $s-5$, at least
+$(q+7)/2$ and at least $t+2$. Choosing $T$ forbids zero and at
+most $b$ further values. For successive $s$,
+\begin{align*}
+ D(q,s+1,b,t)-A(q,s)
+ &=2qs-q+1-(2s+1-b)bt\\
+ &\le -qs+2q+6s-5<0 .
+\end{align*}
+This joins the intervals. Denote the first lower endpoint by
+$D_0(q)=D(q,s_0(q),3,\floor{(q-1)/2})$.
+
+For $n\ge3393$, Lemma~\ref{lem:low} already reaches $Q=n-7$.
+This covers all required $Q\le3387$, since $Q$ must be even at
+$n=3393$. Table~\ref{tab:base} gives the next intervals. All
+orders fit since $53\cdot54+2\le3393$. Except in the two indicated
+rows at $q=23$, the covering sets exist by Lemma~\ref{lem:columns}.
+In those two rows take $F=\{2,3,\ldots,15\}\subset\F_{23}$.
+For reproducibility the full finite check is
+\[
+ \begin{gathered}
+ \mbox{for } i,j=0,\ldots,22,\quad
+ U_{ij}=\{(c-j)(d-i)\bmod23:c,d\in F,\ c\ne i,\ d\ne j,\ c\ne d\},\\
+ \min_{i,j}|U_{ij}\setminus\{0\}|=22 .
+ \end{gathered}
+\]
+The companion Lean proof evaluates the $23^2\cdot22$ tests in
+the kernel. The independent program uses ordinary modular products.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{rrrrrr}
+\toprule
+$q$&$s$&$b$&$t$&Lowest $Q$&Highest $Q$\\
+\midrule
+16&16&2&7&3388&3808\\
+17&16&2&8&3568&4047\\
+17&17&3&8&3855&4590\\
+19&17&2&9&4557&5132\\
+19&18--19&3&9&4896&6460\\
+$23^*$&18&2&11&6250&6997\\
+$23^*$&19&3&11&6681&7824\\
+23&20--23&3&11&7488&11592\\
+27&22--27&3&13&10840&18900\\
+31&24--31&3&15&15048&28768\\
+37&27--37&3&18&23175&49210\\
+47&32--47&3&23&42360&101520\\
+53&35--53&3&26&57783&145962\\
+\bottomrule
+\end{tabular}
+\caption{The finite start. Asterisks mark the explicit covering set.}
+\label{tab:base}
+\end{table}
+
+\subsection*{Passing between fields}
+
+For $53\le q\le64$, $D_0(q)\le64\cdot41^2<145962$.
+For $64<q<65537$, take the largest entry strictly below $q$ in
+\[
+\begin{gathered}
+64,\ 83,\ 109,\ 139,\ 181,\ 241,\ 317,\ 421,\ 557,\ 739,\ 983,\ 1307,\ 1741,\\
+2311,\ 3079,\ 4099,\ 5449,\ 7253,\ 9661,\ 12853,\ 17137,\ 22817,\\
+30403,\ 40531,\ 54037 .
+\end{gathered}
+\]
+These are prime powers, and the chosen $p$ has $3q/4\le p<q$,
+as one checks at each next entry and at $65536$. For $q\ge65537$
+apply Nagura's theorem~\cite{Nagura} at $3q/4$ to obtain a prime
+in the same range. For either choice
+\[
+ D_0(q)\le q^3/4+15q^2/2+84q\le 2q^3/5
+       \le 27q^3/64-q^2-2q\le A(p,p).
+\]
+The first estimate follows from $s_0\le(q+18)/2$, $2s_0-4\ge q$
+and $2t\ge q-2$. The two middle inequalities hold for $q\ge64$.
+
+Induct on the field order $q$ with $q^2\le n$. The predecessor
+fits in full since $p(p+1)+2\le q^2$. Thus all sizes up to the
+start of the current field are available, and increasing $s$
+joins them to~\eqref{eq:end} whenever its order condition holds.
+The formal proof uses a sparse covering set and Bertrand's postulate
+for large fields, avoiding dependence on Nagura's theorem.
+The consecutive-column argument here also gives an explicit algorithm.
+
+\begin{proof}[Proof of Theorem~\ref{thm:initial}]
+Take $s=q-1$ for the largest prime power $q\le\sqrt n$. Then
+$s(q+1)+1=q^2$ and $A(q,q-1)=q^3-3q^2+1$. Even in the second case
+of~\eqref{eq:end} we reach $Q=q^3-3q^2-2q+4$, proving~\eqref{eq:main}.
+The prime number theorem gives $q\sim\sqrt n$. Conversely, counting
+ordered two-edge paths with distinct endpoints and applying
+Cauchy--Schwarz gives $4m^2+n^2\le n(n^2+2m)$ in every $C_4$-free
+graph. Thus $m\le n(1+\sqrt{4n-3})/4$, proving the asymptotic claim.
+\end{proof}
+
+\section{At and around projective orders}\label{sec:around}
+
+At $s=q$ we have $\lambda=q$ and $2E-3(N-1)=A(q,q)$.
+At $n=N-d$, $0\le d\le q$, take $R_0$ of size $d+1$, which fits in
+the deletion rectangle. Its height is at least
+$A(q,q)+1-(2q-1)(d+1)$. The target $E-(q+1)d-q$ corresponds to
+$Q=A(q,q)-(2q-1)d-2q$, smaller by two than this lower estimate.
+The preceding range with $s=q-1$ reaches $A(q,q-1)$, since
+$n\ge q^2+1$. This proves~\eqref{eq:before}.
+
+Deleting any single point $x$ from the full polarity graph leaves a
+saturated graph when $q\ge4$. Indeed for a surviving nonedge $u,v$
+use the model with loops and choose a neighbour $y$ of $u$ avoiding
+$u,x$ and the unique common neighbours of $u,v$ and $u,x$. Then
+$y\ne v$ and $y$ misses $v$. Their common neighbour is distinct
+from both and is not $x$. The resulting three-edge path survives.
+When $x$ is affine, $z$ remains a root. Take $x=A(1,0)$ or $A(0,0)$
+of degree $q+1$ or $q$ and apply the second operation of
+Lemma~\ref{lem:ops} on $zP_0$. This adds the two sizes $E-q+1,E-q+2$
+to the interval already obtained at $N$. The original graph itself
+has size $E$, proving~\eqref{eq:at}.
+
+At $N+h$ with $h\ge1$, all $q$ columns fit in~\eqref{eq:end} and
+give $J(N+h)\ge E+\floor{3h/2}$. For $1\le h\le q$ we can reach
+$E+2h$. For $1\le k\le q$ perform~\eqref{eq:slice} without affine
+deletions, and add the remaining $h-1$ vertices on distinct edges
+$zP_j$ with $j\ne0$, one vertex adjacent to the ends of each edge.
+There is no new four-cycle, since the two endpoints have no common
+neighbour, and two new vertices share only $z$. A new vertex at
+$zP_j$ reaches other poles via $P_j,z$ and affine points via $z$
+and their poles. For a missing zeroth-column spoke use the matching
+from column $j$ or, if it too is missing, use $P_1,w$.
+It reaches $w$ via $z,P_1$, and another added vertex via $P_j,z$.
+The sizes are $E+2h-k$. Taking $h$ distinct original edges $zP_j$
+and omitting the modification gives $E+2h$ by the same verification.
+This proves
+\begin{equation}\label{eq:bridge}
+               J(N+h)\ge E+2h\qquad(1\le h\le q).
+\end{equation}
+
+\section{Transferring a smaller graph}\label{sec:seed}
+
+Here we prove~\eqref{eq:seed}. We keep the full polarity graph, with
+a few specified edges removed. If $F$ is the graph on the added
+vertices and $T_i$ is the set of old neighbours of vertex $i$,
+the following checks suffice for $C_4$-freeness, assuming the two
+induced graphs are $C_4$-free.
+\begin{enumerate}
+\item No two distinct members of $T_i$ have a common old neighbour.
+\item Different $T_i,T_j$ meet in at most one vertex.
+\item When $ij$ is an edge of $F$, no old edge joins $T_i$ to $T_j$.
+\item If distinct $i,j$ have a common neighbour in $F$, then
+$T_i\cap T_j$ is empty.
+\end{enumerate}
+These are the cases with one new vertex, two opposite new vertices,
+two consecutive new vertices, and three new vertices in a four-cycle.
+
+\subsection*{An induced matching}
+
+We first choose $q$ disjoint edges $Y_iX_i$ inducing only themselves.
+Each has an absolute endpoint. A further point $Z$ is adjacent to
+every $Y_i$, and each $ZY_i$ lies in no triangle.
+In odd characteristic use
+\[
+            Z=z,\quad Y_i=P_i,\quad X_i=A(i,i^2/2).
+\]
+Adjacency of different $X_i,X_j$ would imply $(i-j)^2=0$.
+
+In characteristic two use $Z=P_0$, $Y_u=A(0,u)$ and
+$X_u=A(f(u),u)$. We need a nonzero function $f$ such that
+$u+v\ne f(u)f(v)$. Choose $\beta\notin\{0,1\}$ and let $D$ be
+the additive subgroup generated by $\beta$ and $1+\beta^2$.
+It has at most four elements and does not contain $1$.
+Pair the cosets $u+D,u+1+D$ and give them values $1,\beta$ in
+either order. Translation by $\beta$ preserves the value.
+Translation by $1$ or $\beta^2$ exchanges the values.
+These rules exclude the products $\beta,1,\beta^2$, respectively.
+
+Place a saturated graph $F$ on $t\le h$ of the new vertices and
+join each such vertex to the ends of a private matching edge.
+Join each of the remaining $h-t$ vertices to $Z$ and a distinct
+unused $Y_j$, with no other edges. The four conditions above hold.
+Every added vertex has a three-edge path to each old nonneighbour
+by the argument of Lemma~\ref{lem:ops}, using diameter two.
+For a remaining vertex and a vertex of $F$ use $Z,Y_i$, where $i$
+indexes the latter's edge. Two remaining vertices use the first
+one's $Y_j$ and $Z$. This proves in particular
+\begin{equation}\label{eq:recursive}
+ E+2h+\Spec(h)\subseteq\Spec(N+h)\qquad(q\ge3,\ 0\le h\le q).
+\end{equation}
+
+\subsection*{Filling the gaps in the smaller spectrum}
+
+Fix a target $0<r\le e(h)$. Take the least $t$ with $e(t)\ge r$
+and an extremal graph $F$ of order $t$. Write $|E(F)|=r+s$.
+Deleting a minimum degree vertex gives fewer than $r$ edges, so
+$s<\delta(F)$. Counting two-edge walks as in Section~\ref{sec:step}
+gives $\delta(F)(\delta(F)-1)\le t-1$, whence $s^2\le t$.
+If $s=0$ the preceding construction suffices. For $s>0$ we will
+lose precisely $s$ edges while keeping all $h$ new vertices.
+
+Designate $s$ vertices of $F$ as special. Give each a distinct
+nonzero column $b$ and a distinct row $u$, attach it to $P_b,A(0,u)$,
+and remove the old edge
+\begin{equation}\label{eq:cut}
+                       A(0,u)A(b,-u).
+\end{equation}
+This removes the unique obstruction to condition 1 above for the
+special pair. The missing edge itself now has a three-edge path
+through the special vertex and $P_b$.
+
+In odd characteristic assign distinct columns to all $h$ vertices.
+If $t<q$ avoid column zero on $F$. If $t=q$ give zero to a
+minimum degree vertex and choose the $s$ special vertices among
+its nonneighbours. There are enough since
+$q-1-\delta(F)\ge\sqrt q$ for $q\ge64$. Keep the original attachments
+for ordinary and remaining vertices. Choose each special row $u$
+avoiding the set of all $-j^2/2$, the value $b^2/2$, and both signs
+of each preceding special row. This forbids at most
+$(q+1)/2+1+2(s-1)<q$ values. In particular $u\ne0$.
+The chosen row prevents unwanted edges to other affine endpoints.
+The choice at column zero prevents an edge from $P_0$ to $A(0,u)$
+from violating condition 3.
+
+In characteristic two assign distinct rows to the $h$ vertices.
+Keep the original matching choices on ordinary vertices and take
+distinct special columns outside $\{0,1,\beta\}$, possible since
+$s\le\sqrt q$. Column zero is independent, and a point in it sees
+only points in its own row in the other affine columns.
+This proves condition 3 in this case as well. In both characteristics
+the attachment sets for $F$ are disjoint. The remaining vertices
+share only $Z$ and are isolated within the new graph. Thus conditions
+1--4 all hold.
+
+\subsection*{Checking the paths after the cuts}
+
+For old affine nonedges avoid column zero and the $s$ special
+columns in Lemma~\ref{lem:columns}. We have $2(q-s-1)\ge q+7$.
+Between poles there remains a matching edge, and from a pole to
+another column one can go via $z$ and the target pole. From $z$
+to an affine point go through any suitable untouched column.
+The removed edges were dealt with after~\eqref{eq:cut}.
+
+From a special vertex with data $(b,u)$ reach $z$ via $A(0,u),P_0$
+and other poles via $P_b,z$. For a target $A(c,v)$ use
+$P_b,A(b,bc-v)$. If the matching edge is missing, the target
+already neighbours the special vertex. A suppressed loop is
+possible only for $c=b$, $v=b^2/2$ in odd characteristic.
+In this case use $A(0,u),A(d,-u)$ with $d=(v-u)/b\notin\{0,b\}$.
+Neither required edge was cut.
+
+In odd characteristic an ordinary vertex at column $j$ reaches
+$z$ through its own affine endpoint and $P_j$, and other poles via
+$P_j,z$. Use the matching from its own column for affine targets.
+The suppressed loop would be at its own neighbour. If $j=0$ and
+the matching to $A(b,-u)$ has been cut, use $A(0,0),A(-u/b,0)$.
+For each remaining vertex the two-step paths from $z$ have been
+preserved. In characteristic two the absolute endpoint $A(0,v)$
+of each ordinary or remaining attachment is neither an endpoint of
+a removed edge nor adjacent to one, since all assigned rows differ.
+All its paths of length at most two are preserved. The argument
+for new-to-new nonedges is unchanged, as the edges $ZY_i$ used
+there remain. We have obtained exactly $E+2h+r$ edges.
+Together with~\eqref{eq:bridge} this proves~\eqref{eq:seed}.
+
+\section{Splitting an absolute point}\label{sec:replace}
+
+For the next construction delete $z$. By Section~\ref{sec:around}
+the remaining graph is saturated for $q\ge4$. Add a set $X$ of
+$r=h+1$ points inducing a graph $H$. Allow edges to the old graph
+only at the poles. We call this a split, keeping every old edge
+other than those at $z$. The case of two new vertices occurs in
+the original preprint of He, Ma and Yang~\cite[Section 10]{HMYv1}
+and the related splitting lemma of Howe et al.~\cite[Lemma 2.1]{HHKK}.
+We treat arbitrary multiplicity, saturation and the intermediate sizes.
+
+Let $B_x$ be the set of indices of poles seeing $x\in X$. Write
+$x\sim_2 y$ if the points see a common pole or have a common
+neighbour in $H$. The following observations will also be used in
+the next section. The poles are now independent with no common old
+neighbour for any two of them. Thus $C_4$-freeness holds if $H$ is
+$C_4$-free and different new vertices share at most one pole and
+share none when they have a common neighbour in $H$.
+For saturation it suffices to check three additional conditions.
+\begin{enumerate}
+\item If $j\notin B_x$, there is $y$ with $j\in B_y$ and $x\sim_2 y$.
+\item For a nonedge within $H$, one endpoint has an $H$-neighbour
+related by $\sim_2$ to the other endpoint.
+\item For each $x,j$ either $B_x$ contains an $i\ne j$ or some
+$H$-neighbour of $x$ sees $P_j$.
+\end{enumerate}
+The first two conditions give the required three-edge paths.
+In the last case reach $A(j,v)$ through $P_i,A(i,ij-v)$ or through
+the indicated neighbour and $P_j$.
+
+\subsection*{The upper bound and its exact threshold}
+
+\begin{proposition}\label{prop:split}
+In any $C_4$-free split with $r$ new points the gain $R$ over $E$
+satisfies, for all positive integers $s$,
+\begin{equation}\label{eq:linear}
+ 2sR\le r^2+(\floor{(s+1)^2/4}-1)r+s(s-1)q.
+\end{equation}
+In particular $R\le\floor{r^2/2}$. For $q\ge4,\ r\ge2$ this
+last bound is attained by a saturated split if and only if
+\begin{equation}\label{eq:sharp}
+                 q\ge \binom r2-(r\bmod 2).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $b_j$ count the new neighbours of $P_j$ and let $d_x$ be
+the degree in $H$. Counting common neighbours of pairs in $X$ gives
+\[
+ \sum_j b_j(b_j-1)+\sum_x d_x(d_x-1)\le r(r-1),\qquad
+ R=\sum_j b_j-q+\tfrac12\sum_x d_x .
+\]
+For nonnegative integers $b,d$ we have
+\[
+ (2s+1)b\le b^2+s(s+1),\qquad
+ (s+1)d\le d^2+\floor{(s+1)^2/4}.
+\]
+The first follows from $(b-s)(b-s-1)\ge0$, the second by completing
+the square. Summing proves~\eqref{eq:linear}. Take $s=1,2$ to get
+$2R\le r^2$ and $4R\le r^2+r+2q$. At $R=\floor{r^2/2}$ the second
+inequality gives exactly~\eqref{eq:sharp}.
+
+For sufficiency we construct an interval of gains. On $X$ take a
+star with $k\ge1$ leaves and a maximum matching on $t$ other
+vertices, where $k+t=h$. This is $H$. In an auxiliary graph $J$
+start with all pairs, omit all leaf pairs and, when $t>0$, omit
+the pairs of one fixed outside vertex with $d$ chosen leaves,
+$0\le d<k$. For $t=0$ take $d=0$. Assign a separate pole to
+each edge of $J$, adjacent to its two ends. Each unused pole sees
+only the centre.
+
+Two vertices with a common $H$-neighbour are leaves, and so
+cannot share a pole. The only distinct pairs failing $\sim_2$
+are the $d$ omitted outside-to-leaf pairs. For each vertex the
+set of its exceptions is independent in $J$. Thus a two-point
+pole missing that vertex has at least one endpoint related to it
+by $\sim_2$. The centre sees a common pole with every other
+vertex, handling singleton poles. For a nonedge in $H$ incident
+with a leaf go first to the centre. From the centre to an outside
+vertex go through a leaf whose pair was retained. For two nonadjacent
+outside vertices at least one has a partner and this partner shares
+a pole with the other vertex. Finally each outside vertex sees at least
+two poles, and the centre and leaves can use their common edge of $H$
+when only one pole is available. This verifies all the conditions.
+
+The gain is $|E(J)|+|E(H)|$, or
+\[
+ G(k,t)-d,\qquad G(k,t)=2k+t+kt+\floor{t^2/2}.
+\]
+Start at $(h,0)$, of gain $2h$, and decrease $k$ by one at each step.
+Since $G(k,t+1)-G(k+1,t)\in\{k-1,k\}$, the permitted discounts
+$0,\ldots,k-1$ fill all intervening integers. Stop at $k=1$ for odd
+$h$ and at $k=2$ for even $h$. Both final layers reach $\floor{r^2/2}$.
+Throughout, $|E(H)|=k+\floor{t/2}\ge\floor{(h+2)/2}$, so a target
+gain $R$ uses at most $R-\floor{(h+2)/2}$ pair labels. At the last
+endpoint the requirement is exactly~\eqref{eq:sharp}.
+\end{proof}
+
+This also proves~\eqref{eq:pairs} by~\eqref{eq:bridge}, completing
+Theorem~\ref{thm:near}. When the stated bound is below $E+2h$, the
+bridge alone suffices.
+
+\section{The complete spectrum of splits}\label{sec:triples}
+
+Let $\mathcal T_q(h)$ be the set of sizes of all saturated splits
+as defined in Section~\ref{sec:replace}, allowing arbitrary $H$ and
+arbitrary incidences at the $q$ poles. Put $r=h+1$ and
+\[
+  Q_0(r)=\floor{\frac{r(r+5)}6},\qquad
+  M(q,r)=\min\left\{\floor{\frac{r^2}2},
+                     \floor{\frac{r^2+r+2q}4}\right\}.
+\]
+
+\begin{theorem}\label{thm:fullsplit}
+For a prime power $q\ge4$ and $0\le h\le q$, the minimum of
+$\mathcal T_q(h)$ is $E+\ceil{3h/2}$. If $q\ge Q_0(r)$ then
+\begin{equation}\label{eq:allgains}
+     \mathcal T_q(h)=\iv{E+\ceil{3h/2}}{E+M(q,r)} .
+\end{equation}
+In particular, for $q\ge59$, $h\ge1$ and $q\ge Q_0(r)$,
+\begin{equation}\label{eq:threebound}
+                    J(N+h)\ge E+M(q,r).
+\end{equation}
+\end{theorem}
+
+The last assertion follows from~\eqref{eq:bridge} and the preceding
+intervals below it. We have $q\ge Q_0(r)\ge h$. For instance,
+$q=64$ and $r=17$ give precisely the gains $24$ through $108$ in
+the split class. The interval for unrestricted graphs therefore
+reaches $135\,308$ at order $4177$. Its actual endpoint may be higher.
+
+\subsection*{The lower endpoint}
+
+Write $D_j$ for the set of new neighbours of $P_j$ and $b_j=|D_j|$.
+Saturation forces every $D_j$ to be nonempty. Indeed a three-edge
+path from $x\in X\setminus D_j$ to $P_j$ must enter $P_j$ from a
+new point. Entering from an affine point would force a previous
+visit to $P_j$. Also $H$ has at most one isolated vertex, since
+a three-edge path between two such vertices would require adjacent
+poles. If every $b_j\ge2$, we obtain
+\[
+                  2R=2|E(H)|+2\sum_j(b_j-1)\ge h+2q\ge3h .
+\]
+
+Suppose now $D_a=\{c\}$. Every $x\ne c$ in $X$ satisfies $x\sim_2 c$
+by the path to $P_a$. If $x$ is not adjacent to $c$ it must see a
+pole. Otherwise a three-edge path from $x$ to $A(a,0)$ would have
+to go through $c,P_a$. Partition $X$ in the order $\{c\},S,W$,
+where $S=N_H(c)$ and $W$ consists of the remaining vertices.
+
+Distribute at most $2R$ units. Each edge of $H$ gives two units to
+the later endpoint in the partition, or one to each endpoint if they
+are in the same part. Each $D_j$ containing $c$ gives two units to
+each of its points other than $c$. Each $D_j$ missing $c$ and of
+size at least two gives one unit to each of its points. This costs
+at most $2(b_j-1)$ for each pole.
+
+A point of $S$ gets two units from $c$ and either two more from
+a shared pole or one more from a common neighbour in $S$.
+Every point of $W$ gets at least two units, from a shared pole
+or an edge to $S$. Suppose $x\in W$ gets only two. If it has
+a neighbour $y\in S$, then $y$ is its only neighbour in $H$ and
+each pole at $x$ sees only $x$ in $X$. There is at least one such
+pole. Applying the singleton observation there gives $y\sim_2 x$,
+which is impossible. Hence $x$ shares a pole with $c$ and is isolated
+in $H$, so there is at most one such $x$. A three-edge path from
+$x$ to $c$ must take the form $x,P_j,v,c$. As $b_j\ge2$, we must
+have $c\in D_j$ to avoid a further unit at $x$. Thus $v$ gets at
+least four units. This compensates for the one possible shortage,
+proving $2R\ge3h$.
+
+For any $\ceil{3h/2}\le R\le2h$, join $c$ to every pole and all
+$h$ other new points. On the latter points take a matching of
+$2h-R$ edges and join the $2R-3h$ unmatched points to distinct
+poles, one each. Each leaf shares with $c$ either its partner or
+its pole. Two leaves share only $c$. The three conditions in
+Section~\ref{sec:replace} follow immediately, and the gain is $R$.
+
+\subsection*{Packing triangles outside the leaf set}
+
+\begin{lemma}\label{lem:pack}
+On $n$ points distinguish a set of $k$ leaves, $1\le k\le n$.
+Among the $P=\binom n2-\binom k2$ pairs not internal to the leaf
+set there are $T$ edge-disjoint triangles with
+\begin{equation}\label{eq:pack}
+                      P-2T+k\le Q_0(n).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Equivalently $2n^2+9k\le3k^2+8n+12T$. The case $n=k$ is immediate.
+Otherwise reserve $b=\max(k,\floor{n/2})$ points including all
+leaves. Label the other $\ell=n-b$ points modulo $\ell$.
+Colour a pair $i,j$ of these points by $i+j\bmod\ell$. Each colour
+class is a matching. Assign distinct reserved points to as many
+colours as possible. Complete each pair of an assigned colour to a
+triangle with its reserved point. These triangles are edge-disjoint
+and leave all pairs of reserved points available for recursion.
+The number $D$ of triangles used at this stage is $\binom\ell2$
+if $\ell\le b$. Otherwise $\ell=b+1$ and we omit at most one
+matching, giving $2D\ge\ell(\ell-1)-\ell$.
+
+If $\ell\le k$ then $b=k$ and $T=\binom\ell2$ suffices. The slack
+in the equivalent inequality is $(k-2\ell)(k-2\ell-1)\ge0$.
+If $\ell>k$ apply induction on the reserved part. It remains to
+check $2(n^2-b^2)\le8\ell+12D$. For $\ell=b$ the slack is
+$2\ell$, and for $\ell=b+1$ the stated bound on $D$ suffices.
+\end{proof}
+
+\subsection*{Filling every gain up to the upper bound}
+
+The case $h=0$ simply restores $z$. For $h\ge1$ use the star and
+matching of Section~\ref{sec:replace}. At level $k$ put $t=h-k$ and
+\[
+ P_k=\binom r2-\binom k2,\quad f_k=k+\floor{t/2},\quad
+ G_k=P_k+f_k,\quad U_k=\min\{G_k,\floor{(G_k+f_k+q)/2}\}.
+\]
+Begin at $k=1$ for odd $h$, or $k=2$ for even $h$, so $k=1$ always
+has $t$ even. At this first level $U_k=M(q,r)$. At the last level
+$U_h=2h$. Also $G_k-G_{k+1}\in\{k-1,k\}$ and $f_{k+1}\ge f_k$.
+
+Given $2h\le R\le M(q,r)$ take the largest $k$ with $R\le U_k$
+and put $x=G_k-R$. If $x<k$ and $R\le q+f_k$, use the $x$
+omissions of Section~\ref{sec:replace}. This uses $R-f_k$ poles for
+pairs. At $k=h$ we necessarily have $x=0$.
+
+Otherwise $k<h$ and $R>U_{k+1}$. If $R>G_{k+1}$ then $x<k$, so
+$R>q+f_k$. In the other case $2R>G_{k+1}+f_{k+1}+q$. Both give
+$G_k+f_k+q\le2R+k$. Using $R\le U_k$ as well yields
+\[
+                P_k-2x\le q,\qquad 2x\le P_k+k-q .
+\]
+By~\eqref{eq:pack} and $Q_0(r)\le q$ we may select $x$ edge-disjoint
+triangles among the allowed pairs. Use one pole for the three
+vertices of each triangle, one pole per remaining pair and a single
+incidence at the centre for each spare pole. This uses $P_k-2x$
+poles for nonsingleton sets and gives gain $G_k-x=R$.
+
+Every allowed pair now shares exactly one pole. Every leaf pair
+has the centre as its unique common neighbour. Thus every two new
+points satisfy $\sim_2$, proving the first two path conditions since
+every pole is used and $H$ has at most one isolated vertex. Each
+nonisolated point shares a pole with an $H$-neighbour. A possible
+isolated point sees at least two different poles through two
+different leaves, since then $k\ge2$. This proves the third
+condition. The upper bound is~\eqref{eq:linear} with $s=1,2$.
+This completes the proof of Theorem~\ref{thm:fullsplit}.
+
+
+\section{A second field and a one-vertex adjustment}\label{sec:pencil}
+
+We prove Theorem~\ref{thm:field}. Again remove $z$. The group design
+below is a split. To interpolate between sizes, we will subsequently
+modify some old edges and add a further vertex.
+
+\subsection*{The incidence rule}
+
+Work over a second field $F=\F_a$, with $a^2\le q$. Fix $1\le t\le T$
+and put $r_t=a+1+2t$. Use $a+1$ groups indexed by
+$F\cup\{\infty\}$, each starting with a centre $(i,0)$. Distribute
+$t$ pairs of leaves, filling groups in order to capacity
+$c=\floor{(a-1)/2}$ pairs. Give the leaves in each group distinct
+nonzero labels. The number of singleton groups is
+$g_t=a+1-\ceil{t/c}$. Each pair of leaves forms a triangle with
+its centre. Put a maximum matching on the singleton centres.
+The resulting $H$ has $3t+\floor{g_t/2}$ edges. Every two distinct
+points within a group have a common $H$-neighbour. No two in different
+groups do, and at most one point is isolated in $H$.
+
+Label $a^2$ of the old poles by $(m,b)\in F^2$, with $P_0$ labelled
+$(0,0)$. Join that pole to the point of each group having the label
+\[
+                  v_i(m,b)=mi+b\quad(i\in F),\qquad v_\infty(m,b)=m,
+\]
+whenever this point was selected. The other $q-a^2$ poles see only
+the centre at infinity. Distinct points in one group share no pole.
+Two points from different groups share precisely one by solving
+two linear equations. Each point sees exactly $a$ labelled poles.
+The pole $P_0$ sees all centres and only centres. Each pole sees at
+least one centre, using group $-b/m$ when $m\ne0$ and the group at
+infinity when $m=0$.
+
+Every pair of distinct new points now satisfies $\sim_2$. The three
+conditions in Section~\ref{sec:replace} follow from the properties
+just established. Thus the split is saturated and its size is
+\begin{equation}\label{eq:active}
+             E+a(1+2t)+3t+\floor{g_t/2}.
+\end{equation}
+The pole $P_0$ is a root. Its edge to any nonsingleton centre lies
+in no triangle.
+
+For perspective, if $\sqrt q=o(r)$ and $r=o(q)$, choose a prime
+$a\sim\sqrt q$ with $a^2\le q$. It is odd for large $q$.
+For even $r$ choose $r_t=r$. For odd $r$ use $r_t=r-1$ and add a
+point on the indicated edge by Lemma~\ref{lem:ops}. This is still
+a split, since the new point sees only $P_0$ among the old vertices.
+Thus~\eqref{eq:active} gives a gain $(1-o(1))r\sqrt q$.
+Taking $s$ nearest $r/\sqrt q$ in~\eqref{eq:linear} shows that the
+maximum gain in the split class is asymptotic to $r\sqrt q$
+in this range.
+
+\subsection*{Changing the gain in unit steps}
+
+Let $\delta\ge0$ satisfy $\delta+13\le q$.
+Choose $V\subset K\setminus\{0,1\}$ of size $\ceil{\delta/2}$.
+Take $U=V$ for odd $\delta$ and $U=V\cup\{0\}$ for even $\delta$.
+Write $k=|U|$ and fix $p\in U$. We have $2k+11\le q$ and
+$k+|V|-1=\delta$. Put $O=A(0,0)$. Add a vertex $w$ adjacent to
+$P_0,O$ and every $A(1,u)$ for $u\in U$. Remove the edges
+\begin{equation}\label{eq:switch}
+\begin{array}{lll}
+ A(1,u)A(0,-u)& u\in U,\\
+ A(1,u)P_1&u\in U\setminus\{p\},\\
+ A(1,u)A(u,0)&u\in V .
+\end{array}
+\end{equation}
+The net change is $(k+2)-k-(k-1)-|V|=2-\delta$.
+
+The pair $P_0,O$ has no common neighbour. For $P_0,A(1,u)$ the
+only possible one was $A(0,-u)$. For $O,A(1,u)$ it was $A(u,0)$,
+which requires a loop if $u=0$. Two distinct $A(1,u)$ could share
+only $P_1$. The cuts remove all these obstructions. No group vertex
+is adjacent to more than one neighbour of $w$. Thus the graph is
+$C_4$-free.
+
+For saturation first consider the three types of removed edges.
+Starting from $A(1,u)$, use respectively the pairs of intermediate
+vertices
+\[
+                    (w,P_0),\qquad (w,A(1,p)),\qquad (w,O).
+\]
+The columns outside $\{0,1\}\cup U$ are intact and their number
+is at least $(q+7)/2$. Use them in Lemma~\ref{lem:columns} for old
+affine nonedges. Between poles $P_i,P_j$ take a matching edge with
+both rows outside $U$, losing at most $2k$ choices. From $P_i$ to
+$A(b,v)$ for $i\ne b$ use
+\[
+                      A(i,v+(i-b)j),\quad A(j,bj-v),
+\]
+where $j$ is intact, avoids $i,b$, and $v+(i-b)j\notin U$. At
+most $k+2$ extra values are forbidden. If $i=b$, the only missing
+spokes were treated above.
+
+The paths between group vertices and from them to poles use only
+$H$ and its pole incidences. For a group vertex going to $A(b,v)$
+choose an incident pole $P_i$ with $i\notin\{0,1,b,v\}$. This is
+possible since $a\ge5$. Use $P_i,A(i,ib-v)$. Excluding $v$ prevents
+the last type of cut when the target has first coordinate one.
+
+From $w$ to another pole use $P_0$ and a centre seen by the target.
+To a centre use $O,P_0$ and to a leaf use $P_0$ and its centre.
+To a zeroth-column point use $O,P_0$, and to $A(b,v)$ with $b\ne0$
+use $P_0,A(0,-v)$. If the last edge was removed the target is already
+adjacent to $w$. This exhausts all nonedges.
+
+The pole $P_0$ remains a root. For other poles and leaves use centres,
+and for affine points use column zero or $w$ where a matching edge
+was cut. The edge to a nonsingleton centre is still in no triangle.
+With $u=h-r_t\ge0$ additional vertices, apply the one-point operation
+of Lemma~\ref{lem:ops} there if $u$ is odd and attach triangles for
+the remainder. This contributes $\ceil{3u/2}$ edges.
+
+\subsection*{Joining adjacent choices}
+
+Put $L_t=a(1+2t)+3t+2+\ceil{3(h-r_t)/2}$. The final gain is
+$L_t+\floor{g_t/2}-\delta$. Since $q\ge\max\{59,a^2\}$, we have
+$3a+13\le q$. All gains from $L_t-2a$ through
+$L_t+\floor{g_t/2}$ are therefore available. The values of $L_t$
+are spaced by exactly $2a$ and $L_1-2a\le\floor{3h/2}$.
+By Section~\ref{sec:around} the first interval meets the initial
+interval at $N+h$, with no upper restriction on $h$. The case
+$t=T$ proves~\eqref{eq:large}. For~\eqref{eq:gain}, take $a$ to be
+the largest prime at most $\sqrt q$. Then $a\sim\sqrt q$ and
+$2T=(1-o(1))h$ under the stated hypotheses. This completes the
+proof of Theorem~\ref{thm:field}.
+
+\section{What remains near the maximum}\label{sec:external}
+
+We separate three consequences that use external extremal or stability
+results. In particular the last two comparisons use recent preprints.
+
+\subsection*{Projective orders}
+
+For large even prime powers $q$,
+\[
+ (1/2-o(1))q\le |\iv{b(N)}E\setminus\Spec(N)|\le q-3 .
+\]
+Indeed, the upper bound follows from~\eqref{eq:at}. For the lower
+bound, fix $0<\eps<1/2$. By~\cite[Theorem 1.3]{HMY}, for all
+sufficiently large even $q$, every $C_4$-free graph on $N$ vertices
+of size at least $E-(1/2-\eps)q$ is a spanning subgraph of a
+polarity graph. Saturation forces equality with the host. As already
+observed in~\cite[Section 10]{HMY}, these graphs have sizes of the
+form $E-j\sqrt q/2$ for nonnegative integers $j$.
+There are only $O(\sqrt q)$ possible sizes in the indicated interval.
+Letting $\eps$ tend to zero proves the claim.
+For $q=2^{2i+1}$ only $j=0$ gives an integer. Thus if $D(n)$ denotes
+the largest distance between successive sizes, Theorem~\ref{thm:gap}
+and this sequence yield
+\[
+                 \tfrac12\le \limsup_{n\to\infty}
+                         \frac{D(n)}{\sqrt n}\le1.
+\]
+
+\subsection*{One point fewer}
+
+Suppose $q$ is a sufficiently large power of two. Put $m_0=E-q$
+and $B=\floor{(q/10^{18})^{1/16}}$. For $B\ge2$,
+\[
+      e(N-1)=m_0,\qquad
+      \Spec(N-1)\cap\iv{m_0-B+1}{m_0}=\{m_0-1,m_0\}.
+\]
+In fact~\cite[Theorems 1.1 and 1.3]{Sun} gives the upper bound and
+embeds every graph in the indicated range in an orthogonal polarity
+graph with one point deleted. Again saturation forces equality.
+Deleting an absolute or an ordinary point gives the two possible
+counts. Both are attained by the single-deletion argument of
+Section~\ref{sec:around}. With~\eqref{eq:before}, the number of
+missing integers between minimum and maximum is between $B-2$ and
+$q-1$.
+
+\subsection*{The second-order term below the plane}
+
+Let $n=N-d$, $0\le d\le q/2$. Substitute $c=2q-d$ into
+\cite[Theorem 1.1]{YY}. The two applicable expressions agree at
+$c=3q/2$, and for large prime powers $q$ we obtain
+\[
+        E-qd-d-q\le J(n)\le e(n)\le E-qd+2q^{31/16}.
+\]
+In particular $e(n)-J(n)=O(n^{31/32})$. If $d/q\to\alpha$,
+expanding $n^{3/2}$ gives the same two terms for both quantities,
+\[
+      J(n)=\tfrac12 n^{3/2}+\tfrac{1-\alpha}{4}n+o(n),
+         \qquad e(n)-J(n)=o(n).
+\]
+The full set of missing sizes, even near individual projective
+orders, remains to be determined.
+
+\section*{Verification and scope}
+\markboth{Verification and references}{}
+
+The accompanying Lean 4.36.0 development works with actual finite
+simple graphs, the cardinality of their edge sets and maximality under
+strict inclusion. In the namespace \texttt{C4Spectrum}, the statements
+\texttt{least\_size}, \texttt{successive} and \texttt{raised\_interval}
+give the minimum, the gap bound and~\eqref{eq:main}.
+The statements \texttt{below}, \texttt{projective}, \texttt{sharp\_interval}
+and \texttt{expanded} give Theorem~\ref{thm:near}.
+The last uses any $C_4$-free graph certifying the smaller size.
+The split inequalities and exact threshold are
+\texttt{Replace.linear\_bound} and \texttt{Replace.top\_iff}.
+Theorem~\ref{thm:fullsplit} follows from
+\texttt{Replace.full\_split\_spectrum} and \texttt{triple\_interval}.
+The statement \texttt{pencil\_interval} proves~\eqref{eq:large}
+for any feasible $t$ and capacity bound $D$, so it applies to the
+parameters in the theorem. The three largest examples of
+Table~\ref{tab:examples} are also separate formal statements,
+\texttt{explicit\_4177}, \texttt{stronger\_4218} and \texttt{explicit\_4225}.
+
+The prime number theorem, the asymptotic interpretations and the
+external comparisons in Section~\ref{sec:external} are separate
+from these finite proofs. The companion programs construct labelled
+graphs and independently test all vertex pairs at selected orders.
+They also compute compact descriptions for orders too large to
+materialize. This manuscript and the accompanying implementation
+are research drafts prepared with AI assistance.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{CSK}
+P.~Chodok, N.~Songsuwan and P.~Kaemawichanurat,
+\href{https://doi.org/10.61091/um127-10}{The existence of
+$C_4$-saturated graphs having sizes close to the lower bound},
+\emph{Utilitas Math.} \textbf{127} (2026), 141--151.
+
+\bibitem{Survey}
+J.~Faudree, R.~Faudree and J.~Schmitt,
+\href{https://www.kurims.kyoto-u.ac.jp/EMIS/journals/EJC/Surveys/ds19.pdf}{A
+survey of minimum saturated graphs}, \emph{Electron. J. Combin.},
+Dynamic Survey 19. See Theorem~13.
+
+\bibitem{HMY}
+J.~He, J.~Ma and T.~Yang,
+\href{https://doi.org/10.4208/csiam-am.SO-2021-0006}{Some exact
+results on 4-cycles: stability and supersaturation}.
+The numbering used here is that of
+\href{https://arxiv.org/abs/1912.00986}{arXiv:1912.00986}.
+
+\bibitem{HMYv1}
+J.~He, J.~Ma and T.~Yang,
+\href{https://arxiv.org/pdf/1912.00986v1\#page=38}{Original version
+of the preceding paper}, arXiv:1912.00986v1, Section~10, p.~38.
+
+\bibitem{HHKK}
+W.~Howe, G.~Huffman, J.~Kohlmeyer and L.~Kruer,
+\href{https://hexagonmath.org/pdf/2611.00751v1}{Four-cycles one edge
+above the extremal threshold}, preprint, Hexagon 2611.00751v1 (2026).
+
+\bibitem{Nagura}
+J.~Nagura, \href{https://www.jstage.jst.go.jp/article/pjab1945/28/4/28_4_177/_pdf}{On
+the interval containing at least one prime number}, \emph{Proc. Japan Acad.}
+\textbf{28} (1952), 177--181.
+
+\bibitem{Sun}
+Z.~Sun, \href{https://hexagonmath.org/pdf/2611.00176v1}{Four-cycle
+supersaturation and polarity stability at $q$-squared plus $q$ vertices},
+preprint, Hexagon 2611.00176v1 (2026).
+
+\bibitem{Tuza}
+Zs.~Tuza, \href{https://dml.cz/handle/10338.dmlcz/701810}{$C_4$-saturated
+graphs of minimum size}, \emph{Acta Univ. Carolin. Math. Phys.}
+\textbf{30} (1989), no.~2, 161--167.
+
+\bibitem{West}
+D.~B.~West, \href{https://dwest.web.illinois.edu/regs/satspec.html}{Saturation
+spectrum}, online problem collection.
+
+\bibitem{YY}
+T.~Yang and X.~Yu,
+\href{https://arxiv.org/abs/2612.38189}{Improved upper bounds for
+$C_4$-free graphs}, arXiv:2612.38189 (2026).
+\end{thebibliography}
+\end{document}

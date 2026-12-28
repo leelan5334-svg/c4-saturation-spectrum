@@ -1,0 +1,23 @@
+{
+  "commands": [
+    "tools/verify.py --lean-only"
+  ],
+  "imports": [
+    "C4Spectrum"
+  ],
+  "extra_paths": [],
+  "backend": "verify",
+  "dependency_env": [
+    "C4_PROJECT"
+  ],
+  "count": 341,
+  "checkers": [
+    "nanoda_bin",
+    "con-leche",
+    "con-ron",
+    "leanchecker",
+    "leanchecker-paranoid",
+    "lean4lean"
+  ],
+  "bounded": false
+}
