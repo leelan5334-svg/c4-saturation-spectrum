@@ -1,0 +1,7 @@
+cff-version: "1.2.0"
+message: "Please credit c4-saturation-spectrum, link to https://github.com/leelan5334-svg/c4-saturation-spectrum and indicate whether you made changes. See ATTRIBUTION.md for examples."
+type: "software"
+title: "四环饱和图的边数谱 (c4-saturation-spectrum)"
+authors: [{"name": "c4-saturation-spectrum"}]
+repository-code: "https://github.com/leelan5334-svg/c4-saturation-spectrum"
+url: "https://github.com/leelan5334-svg/c4-saturation-spectrum"
